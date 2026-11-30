@@ -1,3 +1,4 @@
+import {spectatorJourney} from './community.mjs';
 import {refereeYears,parseRefereeStartYear} from './referee-years.mjs';
 import {journeyProfileSummary} from '../cloudflare/journey.mjs';
 import {initializeMatchComments} from '../cloudflare/match-comments.mjs';
@@ -7,7 +8,7 @@ export function initializeMemberTools(db){initializeMatchComments(db);db.exec(`C
 }
 const blank={referee_start_year:null,contact_email:'',phone:'',city:'',address:'',departure:'',bio:'',share_profile:0,share_photo:0,share_badges:0,share_series:0,share_contact_email:0,share_phone:0,share_city:0,share_address:0,share_departure:0,share_bio:0};
 const profile=(db,id)=>({...blank,...db.prepare('SELECT * FROM member_profiles WHERE user_id=?').get(id)});
-const profileJourney=(db,user,p)=>{const summary=journeyProfileSummary(db,user);return {...summary,badges:[...summary.badges,...refereeYears(p.referee_start_year).badges]};};
+const profileJourney=(db,user,p)=>{const summary=journeyProfileSummary(db,user);const membership=db.prepare('SELECT category FROM memberships WHERE user_id=? AND season=?').get(user.id,user.season);if(membership?.category==='support'){const visits=spectatorJourney(db,user);return {badges:Object.entries(visits.groups).filter(([,g])=>g.progress.tier!=='none').map(([scope,g])=>({kind:'halls',scope,tier:g.progress.tier,label:'Hallbesök',done:g.progress.done,total:g.progress.total})),series:[]};}return {...summary,badges:[...summary.badges,...refereeYears(p.referee_start_year).badges]};};
 const canReadProfiles=(db,user,season)=>user.roles?.includes('ADMIN')||!!db.prepare("SELECT 1 FROM memberships WHERE user_id=? AND season=? AND status='active' AND paid=1 AND category IN ('active','support','club')").get(user.id,season);
 const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('sv-SE');
 const sqlFold=e=>`lower(replace(replace(replace(replace(replace(replace(${e},'Å','a'),'Ä','a'),'Ö','o'),'å','a'),'ä','a'),'ö','o'))`;

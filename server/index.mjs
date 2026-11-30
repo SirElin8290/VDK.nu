@@ -1,3 +1,4 @@
+import {initializeCommunity,communityAction} from '../server/community.mjs';
 import {journeyAction} from '../cloudflare/journey.mjs';
 import {initializeBoardroom,boardroomAction} from '../cloudflare/boardroom.mjs';
 import {initializeMeetings,meetingsAction} from '../cloudflare/meetings.mjs';
@@ -22,7 +23,7 @@ const defaultMailer=async({to,subject,html})=>{if(!process.env.RESEND_API_KEY||!
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createApp(options={}){
   const db=options.db||openStore(process.env.DB_PATH||resolve(root,'data/vdk.sqlite'));
-  initializeMemberTools(db);initializeMeetings(db);initializeBoardroom(db);
+  initializeMemberTools(db);initializeCommunity(db);initializeMeetings(db);initializeBoardroom(db);
   const season=options.season||process.env.SEASON||'2026/27';
   const origin=options.origin||process.env.PUBLIC_ORIGIN||'http://localhost:3000';
   const swishNumber=options.swishNumber||process.env.SWISH_NUMBER||'';
@@ -54,6 +55,7 @@ export function createApp(options={}){
           if(!(req.headers['content-type']||'').startsWith('application/json'))fail(415,'JSON krävs.');
         }
         const body=method==='POST'?await readBody(req,path==='/api/profile/photo'?2800000:(path==='/api/boardroom/documents'||/^\/api\/meetings\/[0-9a-f-]{36}\/documents$/.test(path))?7500000:32768):{};
+        if(communityAction({db,path,method,body,req,requireMembership:auth,json,fail,url,now:options.now?.()??Date.now()}))return;
         if(await journeyAction({db,path,req,auth,json,fail,body}))return;
         if(await boardroomAction({db,path,method,body,req,requireMembership:auth,fail,json,res}))return;
         if(await meetingsAction({db,path,method,body,req,res,requireMembership:auth,fail,json,url,env:options.env||process.env,rate}))return;

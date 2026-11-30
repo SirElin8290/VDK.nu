@@ -11,10 +11,10 @@ export function allowedCompetition(c){return isLeague(c)&&allowedSeriesName(c.Na
 export function namedReferees(m){return [...new Set([m.Referee1,m.Referee2].map(x=>String(x||'').trim()).filter(Boolean))];}
 const sourceFor=o=>o.sourceFactory?.()||new StatsSource();
 export async function startAvailability(owner,day=swedishDay()){
- const db=owner.db;const pending=db.prepare('SELECT day FROM availability_plan WHERE id=1').get();if(pending&&pending.day>=day)return {busy:true};if(pending)db.prepare('DELETE FROM availability_plan WHERE id=1').run();
- if(db.prepare('SELECT day FROM availability_snapshot WHERE id=1').get()?.day===day)return {started:false};
+ const db=owner.db;const pending=db.prepare('SELECT day,state FROM availability_plan WHERE id=1').get();if(pending&&pending.day>=day&&JSON.parse(pending.state).version===2)return {busy:true};if(pending)db.prepare('DELETE FROM availability_plan WHERE id=1').run();
+ const previous=db.prepare('SELECT day,data FROM availability_snapshot WHERE id=1').get();if(previous?.day===day&&JSON.parse(previous.data).version===2)return {started:false};
  const window=availabilityWindow(day+'T12:00:00Z');
- const state={...window,competitions:null,cursor:0,jobs:[],position:0,rows:[],errors:[]};
+ const state={version:2,...window,competitions:null,cursor:0,jobs:[],position:0,rows:[],errors:[]};
  db.prepare('INSERT INTO availability_plan VALUES(1,?,?)').run(day,JSON.stringify(state));await owner.ctx.storage.setAlarm(Date.now()+1000);return {started:true};
 }
 export async function runAvailability(owner){
@@ -30,7 +30,7 @@ export async function runAvailability(owner){
   }else{
    const end=Math.min(s.position+12,s.jobs.length);
    for(;s.position<end;s.position++){const j=s.jobs[s.position];try{
-    const m=await source.get('/matches/'+j.id),refs=namedReferees(m);if(m.Cancelled||m.HasFinalResult||refs.length>1)continue;
+    const m=await source.get('/matches/'+j.id),refs=namedReferees(m);if(m.Cancelled||m.HasFinalResult)continue;
     const c=m.CompetitionID&&m.CompetitionID!==j.c.CompetitionID?await source.get('/competitions/'+m.CompetitionID):j.c;if(!allowedCompetition(c))continue;
     const day=matchDay(m.MatchDateTime);if(day<s.from||day>s.to)continue;
     if(!m.VenueID)throw Error('Spelplats saknas');const cache=db.prepare('SELECT data FROM stats_venues WHERE id=?').get(m.VenueID),venue=cache?JSON.parse(cache.data):await source.get('/venues/'+m.VenueID);if(!isVenueInScope(venue))continue;
@@ -45,7 +45,7 @@ export async function runAvailability(owner){
 }
 export function availabilityResults(db,params,time=Date.now()){
  const snapshot=db.prepare('SELECT * FROM availability_snapshot WHERE id=1').get(),window=availabilityWindow(time);if(!snapshot)return {...window,matches:[],competitions:[],updatedAt:null,loading:!!db.prepare('SELECT 1 FROM availability_plan').get()};
- const data=JSON.parse(snapshot.data);let rows=data.rows.filter(m=>allowedSeriesName(m.competition)&&m.day>=window.from&&m.day<=window.to);const competition=params.get('competition'),count=params.get('count'),team=(params.get('team')||'').toLocaleLowerCase('sv-SE'),referee=(params.get('referee')||'').toLocaleLowerCase('sv-SE');
+ const data=JSON.parse(snapshot.data);let rows=data.rows.filter(m=>m.referees.length<2&&allowedSeriesName(m.competition)&&m.day>=window.from&&m.day<=window.to);const competition=params.get('competition'),count=params.get('count'),team=(params.get('team')||'').toLocaleLowerCase('sv-SE'),referee=(params.get('referee')||'').toLocaleLowerCase('sv-SE');
  rows=rows.filter(m=>(!competition||String(m.competitionId)===competition)&&(!['0','1'].includes(count)||m.referees.length===Number(count))&&(!team||(m.home+' '+m.away).toLocaleLowerCase('sv-SE').includes(team))&&(!referee||m.referees.some(r=>r.toLocaleLowerCase('sv-SE').includes(referee)))&&(!params.get('from')||m.day>=params.get('from'))&&(!params.get('to')||m.day<=params.get('to')));
  return {...window,matches:rows.sort((a,b)=>a.starts_at.localeCompare(b.starts_at)),competitions:data.competitions.filter(c=>allowedCompetition({Name:c.name,CompetitionTypeID:1})),updatedAt:snapshot.updated_at,status:data.status,unverified:data.errors.length,checked:data.jobs.length,loading:!!db.prepare('SELECT 1 FROM availability_plan').get()};
 }

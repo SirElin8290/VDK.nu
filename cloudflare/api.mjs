@@ -1,3 +1,4 @@
+import {initializeCommunity,communityAction} from '../server/community.mjs';
 import {journeyAction} from '../cloudflare/journey.mjs';
 import {initializeBoardroom,boardroomAction} from './boardroom.mjs';
 import {initializeMeetings,meetingsAction} from './meetings.mjs';
@@ -21,7 +22,7 @@ const defaultMailer=async({to,subject,html},env)=>{if(!env.RESEND_API_KEY||!env.
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createApp(options={}){
   const db=options.db;
-  initializeMemberTools(db);initializeMeetings(db);initializeBoardroom(db);
+  initializeMemberTools(db);initializeCommunity(db);initializeMeetings(db);initializeBoardroom(db);
   const season=options.season||options.env.SEASON||'2026/27';
   const origin=options.origin||options.env.PUBLIC_ORIGIN||'http://localhost:3000';
   const swishNumber=options.swishNumber||options.env.SWISH_NUMBER||'';
@@ -53,6 +54,7 @@ export function createApp(options={}){
         }
         const body=method==='POST'?await readBody(req,path==='/api/profile/photo'?2800000:(path==='/api/admin/documents'||(path==='/api/boardroom/documents'||/^\/api\/meetings\/[0-9a-f-]{36}\/documents$/.test(path)))?7500000:32768):{};
         if(/^\/api\/(dashboard|matches|statistics|regional-statistics|availability|commented-matches|coachings|coach-applications|coach\/work)(?:\/|$)/.test(path)){const u=auth(req);if(u.membershipCategory==='support'&&!u.roles.includes('ADMIN'))fail(403,'Den här funktionen ingår inte i stödmedlemskapet.');}
+        if(communityAction({db,path,method,body,req,requireMembership:requireMembership,json,fail,url,now:options.now?.()??Date.now()}))return;
         if(await journeyAction({db,path,req,auth,json,fail,body}))return;
         if(await boardroomAction({db,path,method,body,req,requireMembership:requireMembership,fail,json,res}))return;
         if(await meetingsAction({db,path,method,body,req,res,requireMembership,fail,json,url,env:options.env,rate,onQueued:options.onMeetingsQueued}))return;
