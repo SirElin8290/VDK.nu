@@ -4,7 +4,7 @@ Navigationen samlar verktygen under Matcher, Min domarresa/Min hallresa, Gemensk
 
 ## Advent
 
-24 luckor, varav lucka 1 har godkänts. Frågebanken lagras i Cloudflare-hemligheten ADVENT_QUESTIONS_JSON; den får inte läggas i det offentliga GitHub-repot, klientfiler eller testfixturer. Tester använder en fristående fiktiv bank.
+24 luckor, varav lucka 1–4 har godkänts. Frågebanken lagras i separata Cloudflare-hemligheter ADVENT_QUESTION_DAY_1 till ADVENT_QUESTION_DAY_24 (äldre ADVENT_QUESTIONS_JSON läses som reserv under övergången); den får inte läggas i det offentliga GitHub-repot, klientfiler eller testfixturer. Tester använder en fristående fiktiv bank.
 
 Serverns klocka i Europe/Stockholm avgör tillgänglig dag. GET öppnar ingenting. Endast ett uttryckligt klick (POST) sparar öppningen per användare, år och dag. Tidigare luckor får öppnas ikapp. Endast ett bekräftat slutligt svar sparas per medlem/lucka; samma svar kan skickas igen utan dubbla poäng men ändring nekas.
 

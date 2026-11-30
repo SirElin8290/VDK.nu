@@ -1,3 +1,4 @@
+import {privateAdventBank} from '../server/advent.mjs';
 import {initializeCommunity,communityAction} from '../server/community.mjs';
 import {journeyAction} from '../cloudflare/journey.mjs';
 import {initializeBoardroom,boardroomAction} from './boardroom.mjs';
@@ -54,7 +55,7 @@ export function createApp(options={}){
         }
         const body=method==='POST'?await readBody(req,path==='/api/profile/photo'?2800000:(path==='/api/admin/documents'||(path==='/api/boardroom/documents'||/^\/api\/meetings\/[0-9a-f-]{36}\/documents$/.test(path)))?7500000:32768):{};
         if(/^\/api\/(dashboard|matches|statistics|regional-statistics|availability|commented-matches|coachings|coach-applications|coach\/work)(?:\/|$)/.test(path)){const u=auth(req);if(u.membershipCategory==='support'&&!u.roles.includes('ADMIN'))fail(403,'Den här funktionen ingår inte i stödmedlemskapet.');}
-        if(communityAction({db,path,method,body,req,requireMembership:requireMembership,json,fail,url,now:options.now?.()??Date.now(),adventBank:JSON.parse((options.env||process.env).ADVENT_QUESTIONS_JSON||'{}')}))return;
+        if(communityAction({db,path,method,body,req,requireMembership:requireMembership,json,fail,url,now:options.now?.()??Date.now(),adventBank:privateAdventBank(options.env||process.env)}))return;
         if(await journeyAction({db,path,req,auth,json,fail,body}))return;
         if(await boardroomAction({db,path,method,body,req,requireMembership:requireMembership,fail,json,res}))return;
         if(await meetingsAction({db,path,method,body,req,res,requireMembership,fail,json,url,env:options.env,rate,onQueued:options.onMeetingsQueued}))return;
