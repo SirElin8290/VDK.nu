@@ -1,30 +1,29 @@
-// Story only: no question text or answer keys belong in public assets.
-export const adventPrologue='Snön ligger djup utanför hallen. Tomtarnas IF i rött och Pepparkakornas IK i vitt samlas till årets julmatch. Men julstjärnan över mittpunkten har slocknat. På sekretariatsbordet ligger ett brev: ”24 ögonblick. 24 beslut. Visselpipan är din.”';
-const chapters=[
-['Ett brev vid sargen','Du viker ihop brevet. På läktaren tystnar bjällrorna när bollen sätts i spel. Julstjärnans första strimma sveper över planen: Vart kommer den här matchen ta vägen?'],
-['Sekretariatets önskelista','Sekreteraren skjuter undan en burk pepparkakor och drar fram sitt protokoll. ”Här gäller det att hålla ordning”, viskar hon. Från julstjärnan faller en ny gnista.'],
-['En plats vid bordet','Tomtemor har kommit med varm choklad till sekretariatet. Någon pekar på protokollet, någon annan på planen. I den här hallen är det inte bara bollen man behöver följa.'],
-['Klockmakarens besök','En liten nisse putsar glaset på matchklockan. ”Alla sekunder ser likadana ut”, säger han. ”Men det betyder inte att de berättar samma sak.” Sedan slocknar hans ficklampa.'],
-['Ett sus på läktaren','Publiken reser sig som en våg. En tomteluva ramlar ner över sargen och fångas upp innan den når planen. Bakom dig börjar julstjärnan surra igen.'],
-['Chokladen får vänta','I korridoren står muggarna redan framdukade. Men ingen lämnar hallen. Klockan, bollen och visselpipan verkar ha var sin uppfattning om när det är dags att vila.'],
-['Linjalnissen','Materialförvaltaren bär fram en liten väska och lägger den på bordet. På locket står det ”Mät två gånger”. Lagkaptenerna närmar sig från varsitt håll.'],
-['Alla håller andan','Trumman på läktaren tystnar. En ensam bjällra klirrar till i taket. ”Vänta nu”, säger någon bakom båset. Ingen vet riktigt vem som sa det.'],
-['Vägen genom hallen','Bollen vandrar mellan klubborna och julstjärnans ljus följer den över golvet. Du tar några snabba steg för att få fri sikt. Något är på väg att hända.'],
-['Skon vid bänken','En nisse vid materialbänken har knutit rosetter på alla reservskor. ”Man vet aldrig när de behövs”, säger han nöjt. På planen fortsätter Julmatchen.'],
-['En oväntad studs','Bollen studsar och det glimmar till mellan golvbrädorna. På läktaren börjar två pepparkaksbagare diskutera så ivrigt att de glömmer bort sina kaffemuggar.'],
-['Bindeln med guldkant','I omklädningsrummet hänger en kaptensbindel med en liten julstjärna broderad på insidan. ”Den där bär man med ansvar”, säger hallvärden när du passerar.'],
-['Ett enda steg','Snön virvlar mot fönstren. Du ser hur ljuset från julstjärnan stannar vid en av linjerna på golvet. Sedan rullar bollen vidare och du måste flytta blicken.'],
-['Vid mittlinjen','Hallvärden har rätat till granen, publiken har satt sig och spelarna samlas igen. Tomtarnas och Pepparkakornas lagkaptener tycks fortfarande ha mycket att prata om.'],
-['En plats på bänken','En mössa, ett par handskar och en hopvikt handduk ligger på utvisningsbänken. Sekretariatets nisse räknar platserna en gång till. ”Det här ordnar vi”, säger han.'],
-['Ännu ett försök','Någon har hängt en lyckobringande pepparkaka på dörren till hallen. Den får sitta kvar. Här inne räknar spelarna sina steg och publiken sina andetag.'],
-['Klangen från stolpen','En ren utanför fönstret lyfter på huvudet när det klingar från planen. Julstjärnan blixtrar till, som om den vill att du ska titta lite extra noga.'],
-['En fulltecknad önskelista','Sekretariatets papper ligger i prydliga högar. Rött bläck, vitt papper, guldfärgade gem. Det finns gott om julstämning, men du har ett domslut att reda ut först.'],
-['Mitt i händelserna','Du hinner precis vända dig när bollen kommer genom hallen. ”Se upp!” ropar någon. Julstjärnan surrar ovanför dig; den här gången står du verkligen mitt i berättelsen.'],
-['Tiden under granen','Under läktargranen ligger ett paket märkt ”Öppnas senare”. Nissen som vaktar det tittar omväxlande på paketet och matchklockan. Sedan skakar han på huvudet och ler.'],
-['Materialnisse på språng','Materialnissen har ordnat klubborna efter längd och skorna efter storlek. Det var fint så länge det varade. Nu tar han ett djupt andetag och skyndar fram mot sargen.'],
-['Ett oväntat klädbyte','På en krok hänger en extra målvaktströja. Den har fått sällskap av en tomteluva som absolut inte hör till matchutrustningen. Du hör ett förvånat skratt från båset.'],
-['Kvällen före avgörandet','Nästan hela julstjärnan lyser nu. Vid sekretariatet ligger det sista oanvända guldfärgade gemet. Lagkaptenerna kommer fram och du gör plats vid bordet.'],
-['Matchen som inte ville ta slut','Julaftonsljuset faller in genom hallens höga fönster. Julstjärnan väntar på sitt sista ögonblick. Du tar visselpipan i handen. En sista gång får du följa vad som händer på planen.']
+// Festive copy only. Questions and answer keys remain private on the server.
+export const adventPrologue='Snön faller utanför hallens höga fönster. Inne doftar det gran och varm choklad, och längs sargen väntar klubbor, paket och nyputsade skor. Tomten har parkerat släden och dragit på sig matchstället: i kväll möter Tomtarnas IF i rött Pepparkakornas IK i vitt. På läktaren trängs nissar och vänner medan domarna gör sig redo. Någon provar ett skott, någon knyter skorna och vid sekretariatet skramlar en burk pepparkakor. Snart ljuder visselpipan och årets julmatch kan börja. Här i kalendern väntar varje dag ett julklappstips med rim och en klurig regelfråga från den juliga innebandyvärlden.';
+const rhymes=[
+['Målvaktshjälm','När skotten kommer tätt och hårt,\nkan livet mellan stolparna bli svårt.\nNär bollen kommer farande med fart,\när skydd för näsan ganska smart.'],
+['Målvaktströja','När bollen kommer i full fart,\nvill du stå redo för nästa start.\nMed denna på är du rätt klädd,\noch inför nästa skott beredd.'],
+['Målvaktsbyxor','När du på knä ska rädda mål,\nbehövs ett plagg som slitaget tål.\nHär finns plats för skydd att bära,\nnär golvet kommer lite nära.'],
+['Innebandystrumpor','De kommer alltid två och två,\noch före match ska båda på.\nDe följer dig när du tar fart,\nfrån första steget vid matchens start.'],
+['Innebandyklubba','Med denna kan du skjuta hårt,\nmen sikta rätt kan vara svårt.\nDen följer med i varje pass,\npå planen får du visa klass.'],
+['Innebandyskaft','Här får du något för din kraft,\nden långa delen kallas skaft.\nEtt blad behövs att sätta på,\nsen kan du ut på planen gå.'],
+['Innebandyblad','Här får din klubba något nytt,\nnär det gamla blivit bytt.\nDu böjer det på eget sätt,\nmen hooken måste vara rätt.'],
+['Visselpipa','Du blåser till, det hörs ett ljud,\noch spelet stannar på ditt bud.\nDu behöver inte ropa mer,\nnär alla hör signalen du ger.'],
+['Rött kort','Det här är litet, tunt och rött,\noch visas inte för att någon blivit trött.\nNär det får lämna fickans vrå,\nfår spelaren lämna planen då.'],
+['Domarkläder','När andra väljer sida här,\nska du stå fri i det du bär.\nI dessa är du rätt klädd,\nför nästa match är du beredd.'],
+['Innebandyskor','När du ska vända och ta fart,\när grepp om golvet ganska smart.\nDe hjälper dig att stadigt stå,\nnär matchen snabbt ska rulla på.'],
+['Innebandymål','Här finns ett nät som fångar boll,\nmen jag kan inte hålla noll.\nDet jobbet får din målvakt ta,\nmedan skytten hoppas att det går bra.'],
+['Innebandysarg','Jag står runt planen, bit för bit,\noch får ta emot en hel del slit.\nDu kan slå bollen hit till mig,\noch få en pass tillbaka till dig.'],
+['Taktiktavla','Här kan du rita varje drag,\noch visa planen för ditt lag.\nMen när du ritat färdigt här,\nska spelarna förstå vad pilarna är.'],
+['Svettband','När svetten rinner på din kind,\noch nästan gör dig tillfälligt blind,\nkan detta hjälpa med ett drag,\nså ser du åter boll och lag.'],
+['Hårband','När luggen hänger framför din blick,\noch kommer tillbaka på ett litet kick,\nkan detta hålla håret på sin plats,\nså du kan se när skytten tar sats.'],
+['Pulsklocka','Jag räknar när ditt hjärta slår,\noch följer varje steg du går.\nMen om ditt domslut varit rätt,\nkan jag inte mäta på mitt sätt.'],
+['Headset','Du hör kollegans röst så klar,\noch kan ge ett lugnt och tydligt svar.\nNär ni står långt ifrån varann,\nnår orden ändå fram minsann.'],
+['Spotify-lista','Här finns musik till varje steg,\nsom väcker kroppen när den känns seg.\nTryck på spela, låt rytmen gå,\nså kan uppvärmningen börja då.'],
+['Innebandyboll','Jag har många hål men ingen hatt,\noch den som jagar mig kan snart bli matt.\nNär jag får vila i ett nät,\nhar någon skjutit ganska rätt.'],
+['Klubbag','När du ska resa till en hall,\nfår klubborna följa med i alla fall.\nHär bär du dem på ett smidigt sätt,\noch håller reda på dem ganska lätt.'],
+['Vattenflaska','När du har sprungit dig riktigt varm,\noch svetten rinner längs din arm,\nkan du få vatten här av mig,\nså ta en klunk och svalka dig.'],
+['Knäskydd','När golvet kommer nära dig,\nkan du få lite hjälp av mig.\nJag dämpar stöten mot ditt knä,\nnär du får landa på hårt trä.'],
+['Målvaktshandskar','För händerna finns dessa två,\nsom du före matchen kan dra på.\nDe följer med i varje kast,\noch hjälper dig att hålla fast.']
 ];
-export function adventChapter(day){const n=Math.max(1,Math.min(24,Number(day)||1));const [title,text]=chapters[n-1];return {day:n,title,text};}
-export const adventStoryNote='Julstjärnan vrider ibland tillbaka klockan: luckorna visar 24 möjliga förlopp i samma magiska julmatch. Spelreglerna är alltid verkliga.';
+export function adventRhyme(day){const n=Math.max(1,Math.min(24,Number(day)||1));const [title,text]=rhymes[n-1];return {day:n,title,text};}
