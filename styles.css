@@ -402,3 +402,11 @@ html[data-theme=light] .entry-backdrop:after{background:linear-gradient(90deg,#f
 @media(max-width:700px){html[data-theme=light] .entry-backdrop .hero-image-light{height:400px;object-position:75% center}html[data-theme=light] .entry-backdrop:after{background:linear-gradient(90deg,#f5f7f8e6,#f5f7f899),linear-gradient(0deg,var(--bg) 15%,transparent 75%)}}
 .news-carousel .news-controls .button{color:inherit;border-color:currentColor;padding:.45rem .65rem}
 .news-carousel .eyebrow{color:#52636c}
+/* One fixed viewport layer keeps the photograph stationary, including on mobile Safari. */
+html{background:var(--bg)}
+body{position:relative;isolation:isolate;min-height:100vh;background:transparent}
+body:before{content:'';position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#080b0ceb 0%,#080b0cdb 42%,#080b0c99 100%),url('assets/hero-dark-neutral.jpg') 70% 40%/cover no-repeat;background-color:#080b0c}
+:root[data-theme=light] body:before{background-image:linear-gradient(90deg,#f5f7f8f2 0%,#f5f7f8e0 42%,#f5f7f8b3 100%),url('assets/hero-referee-pair-light.png');background-position:center,70% center;background-size:cover;background-repeat:no-repeat;background-color:#f5f7f8}
+:root[data-theme] .home-entry,:root[data-theme] .hero{background:transparent}
+:root[data-theme] .entry-backdrop,:root[data-theme] .hero>.hero-image,:root[data-theme] .hero:after{display:none}
+@media(max-width:700px){body:before{background-position:center,65% center}:root[data-theme=light] body:before{background-position:center,75% center}}
