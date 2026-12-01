@@ -1,7 +1,7 @@
 // Story only: no question text or answer keys belong in public assets.
 export const adventPrologue='Snön ligger djup utanför hallen. Tomtarnas IF i rött och Pepparkakornas IK i vitt samlas till årets julmatch. Men julstjärnan över mittpunkten har slocknat. På sekretariatsbordet ligger ett brev: ”24 ögonblick. 24 beslut. Visselpipan är din.”';
 const chapters=[
-['Ett brev vid sargen','Du viker ihop brevet. På läktaren tystnar bjällrorna när bollen sätts i spel. Julstjärnans första strimma sveper över planen: vad händer om matchen tar just den här vägen?'],
+['Ett brev vid sargen','Du viker ihop brevet. På läktaren tystnar bjällrorna när bollen sätts i spel. Julstjärnans första strimma sveper över planen: Vart kommer den här matchen ta vägen?'],
 ['Sekretariatets önskelista','Sekreteraren skjuter undan en burk pepparkakor och drar fram sitt protokoll. ”Här gäller det att hålla ordning”, viskar hon. Från julstjärnan faller en ny gnista.'],
 ['En plats vid bordet','Tomtemor har kommit med varm choklad till sekretariatet. Någon pekar på protokollet, någon annan på planen. I den här hallen är det inte bara bollen man behöver följa.'],
 ['Klockmakarens besök','En liten nisse putsar glaset på matchklockan. ”Alla sekunder ser likadana ut”, säger han. ”Men det betyder inte att de berättar samma sak.” Sedan slocknar hans ficklampa.'],
