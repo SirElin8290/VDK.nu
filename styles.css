@@ -394,3 +394,9 @@ html[data-theme=light] .entry-backdrop{display:none}
 
 /* Keep the news card steady while its stories rotate. */
 .news-slides{display:grid}.news-slide{grid-area:1/1;min-width:0}.news-slide[aria-hidden="true"]{visibility:hidden;pointer-events:none}.news-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.news-controls .button{min-width:44px;min-height:44px}.news-controls [data-news-count]{font-size:.875rem;white-space:nowrap}.news-controls [data-news="pause"]{margin-left:auto}
+
+/* Neutral referee photograph for the light home page. */
+html[data-theme=light] .entry-backdrop{display:block}
+html[data-theme=light] .entry-backdrop .hero-image-light{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:70% center;opacity:1}
+html[data-theme=light] .entry-backdrop:after{background:linear-gradient(90deg,#f5f7f8e6 0%,#f5f7f8b3 35%,#f5f7f833 70%),linear-gradient(0deg,var(--bg),transparent 30%)}
+@media(max-width:700px){html[data-theme=light] .entry-backdrop .hero-image-light{height:400px;object-position:75% center}html[data-theme=light] .entry-backdrop:after{background:linear-gradient(90deg,#f5f7f8e6,#f5f7f899),linear-gradient(0deg,var(--bg) 15%,transparent 75%)}}
