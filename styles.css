@@ -329,3 +329,25 @@ html[data-theme=light] .entry-backdrop{display:none}
 @media(prefers-reduced-motion:reduce){.door-leaf{transition:none}.advent-question::backdrop{backdrop-filter:none}}
 
 .advent-scenario{white-space:pre-line}.advent-option{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem;margin:.5rem 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}.advent-option input{flex-shrink:0;width:20px;height:20px;accent-color:var(--yellow)}.advent-question fieldset{border:0;padding:0}.advent-question{max-height:90dvh;overflow-y:auto}.advent-feedback{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+
+/* Julmatchen: one illustrated scene with real accessible calendar doors. */
+.advent-calendar{background:linear-gradient(145deg,#193a30,#071d18);border-color:#b38d4d}
+.advent-match-scene{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2.1vw,28px);padding:clamp(20px,4vw,55px);aspect-ratio:3/2;background:linear-gradient(#0717100d,#07171030),url('assets/advent-julmatchen.jpg') center/cover;border-radius:12px;box-shadow:inset 0 0 35px #06120d80}
+.advent-match-scene .advent-door{aspect-ratio:auto;min-height:64px;border:1px dashed #ffe5a6c0;background:transparent;border-radius:5px;box-shadow:0 2px 6px #0005}
+.advent-match-scene .door-leaf,.advent-match-scene .advent-door:nth-child(3n) .door-leaf{background:linear-gradient(120deg,#38211345,#0e241b55);box-shadow:inset 0 0 0 2px #f4d29326;border-radius:4px;text-shadow:0 2px 4px #000}
+.advent-match-scene .door-leaf strong{font:700 clamp(1.7rem,3vw,3rem) Georgia,serif;color:#ffe8b5;text-shadow:0 2px 5px #000,0 0 14px #000}
+.advent-match-scene .door-leaf small{background:#10241bd9;padding:.08rem .3rem;border-radius:3px;color:#fff4d8}
+.advent-match-scene .advent-door:disabled{opacity:1;filter:saturate(.75)}
+.advent-match-scene .advent-door.is-open .door-leaf{transform:rotateY(-77deg);background:#513b27eb}
+.advent-picture{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px}
+.advent-match-scene .door-inside{overflow:hidden;background:#183c2e}
+.advent-question{background:#fff8e9;color:#27372e;border:9px solid #234d39;outline:2px solid #c9a15b;box-shadow:0 18px 70px #0008,inset 0 0 0 1px #cfb67e;padding:clamp(1rem,4vw,2.2rem);border-radius:24px}
+.advent-question:before{content:'';display:block;height:28px;margin:-.5rem -.5rem 1rem;background:radial-gradient(circle at 12% 50%,#b83b32 0 5px,transparent 6px),radial-gradient(circle at 86% 45%,#ad3029 0 6px,transparent 7px),repeating-linear-gradient(145deg,transparent 0 10px,#39764a 11px 14px,transparent 15px 23px),repeating-linear-gradient(35deg,transparent 0 10px,#234f36 11px 14px,transparent 15px 23px);border-bottom:1px solid #c4a263}
+.advent-question .advent-card-kicker{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;text-align:center;color:#8b352d;margin:.8rem 0}
+#advent-card-picture{width:96px;height:80px;margin:.8rem auto}
+.advent-question h2{color:#254a35;text-align:center;margin-top:.7rem;font-size:clamp(1.6rem,5vw,2.3rem)}
+.advent-question .advent-option{border-color:#cbbd9e;background:#fffdf6;color:#25382b}
+.advent-question .advent-option:has(input:checked){border-color:#a83d30;background:#fae9db;box-shadow:0 0 0 1px #a83d30}
+.advent-question .advent-option input{accent-color:#a83d30}.advent-question legend{color:#254a35;font-weight:700}
+.advent-question .button-outline{color:#324a3a;border-color:#63745b}.advent-question .advent-feedback{border-color:#b6a887}.advent-question .text-link{color:#734426}
+@media(max-width:650px){.advent-match-scene{grid-template-columns:repeat(4,minmax(0,1fr));aspect-ratio:auto;min-height:600px;gap:12px;padding:18px;background-position:48% center}.advent-match-scene .advent-door{min-height:78px}.advent-match-scene .door-leaf strong{font-size:1.9rem}.advent-question{max-width:calc(100vw - 1.2rem);border-width:6px;max-height:92dvh}.advent-calendar{padding:.8rem}}
