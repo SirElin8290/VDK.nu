@@ -16,12 +16,16 @@ cal.querySelectorAll('[data-door]').forEach(b=>b.onclick=async()=>{if(busy)retur
 
 // Closed leaves use the exact same crop as the canvas underneath: no coloured tiles.
 function layoutAdventDoors(scene){
- const order=[4,17,11,19,7,8,12,3,10,6,18,22,16,21,1,20,23,15,5,24,13,9,14,2];
- const place=()=>{if(!scene.isConnected)return;const w=scene.clientWidth,h=scene.clientHeight,cols=6,rows=24/cols;
+ // Fixed numbered locations, independent of screen size and opening order.
+ const places=[
+  [7,3,3,12,17],[16,20,4,12,17],[11,36,2,12,17],[19,53,3,12,17],[9,69,2,12,17],[6,85,3,12,17],
+  [4,2,28,12,18],[10,19,26,12,18],[12,35,26,12,18],[13,52,27,12,18],[14,68,25,12,18],[3,85,27,12,18],
+  [15,3,51,12,18],[5,20,51,12,18],[1,36,49,12,18],[18,53,50,12,18],[2,69,50,12,18],[17,85,49,12,18],
+  [21,2,76,12,18],[24,19,76,12,18],[8,35,77,12,18],[20,52,77,12,18],[22,68,76,12,18],[23,85,76,12,18]
+ ];
+ const place=()=>{if(!scene.isConnected)return;const w=scene.clientWidth,h=scene.clientHeight;
   const scale=Math.max(w/1536,h/1024),iw=1536*scale,ih=1024*scale;
-  order.forEach((day,i)=>{const b=scene.querySelector(`[data-door="${day}"]`),col=i%cols,row=Math.floor(i/cols);
-   const cellW=100/cols,cellH=100/rows,bw=cellW*(w<650?.88:.73),bh=cellH*(w<650?.88:.72);
-   const x=col*cellW+(cellW-bw)/2+(w>=650?((row+col)%3-1)*1.1:0),y=row*cellH+(cellH-bh)/2+((row+col)%2?.7:-.7);
+  places.forEach(([day,x,y,bw,bh])=>{const b=scene.querySelector(`[data-door="${day}"]`);
    b.style.left=x+'%';b.style.top=y+'%';b.style.width=bw+'%';b.style.height=bh+'%';
    const leaf=b.querySelector('.door-leaf');leaf.style.backgroundSize=iw+'px '+ih+'px';leaf.style.backgroundPosition=((w-iw)/2-x*w/100)+'px '+((h-ih)/2-y*h/100)+'px';
   });

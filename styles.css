@@ -333,9 +333,9 @@ html[data-theme=light] .entry-backdrop{display:none}
 
 /* Julmatchen: a paper calendar cut from one uninterrupted illustration. */
 .advent-calendar{background:linear-gradient(145deg,#193a30,#071d18);border-color:#b38d4d}
-.advent-match-scene{position:relative;display:block;aspect-ratio:3/2;min-height:0;padding:0;background:url('assets/advent-julmatchen.jpg') center/cover;border-radius:12px;box-shadow:none;isolation:isolate}
+.advent-match-scene{position:relative;display:block;aspect-ratio:3/2;min-height:0;padding:0;background:url('assets/advent-julmatchen-arena.jpg') center/cover;border-radius:12px;box-shadow:none;isolation:isolate}
 .advent-match-scene .advent-door{position:absolute;aspect-ratio:auto;min-width:0;min-height:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;perspective:700px;padding:0}
-.advent-match-scene .door-leaf,.advent-match-scene .advent-door:nth-child(3n) .door-leaf{background-image:url('assets/advent-julmatchen.jpg');background-repeat:no-repeat;background-color:transparent;border:0;border-radius:4px;box-shadow:none;outline:1px dashed #fff2ce66;outline-offset:-1px;backface-visibility:hidden;transform-origin:left center;transition:transform .65s ease,box-shadow .65s}
+.advent-match-scene .door-leaf,.advent-match-scene .advent-door:nth-child(3n) .door-leaf{background-image:url('assets/advent-julmatchen-arena.jpg');background-repeat:no-repeat;background-color:transparent;border:0;border-radius:4px;box-shadow:none;outline:1px dashed #fff2ce66;outline-offset:-1px;backface-visibility:hidden;transform-origin:left center;transition:transform .65s ease,box-shadow .65s}
 .advent-match-scene .door-leaf:after{content:'';position:absolute;right:-1px;top:44%;width:7px;height:14%;border-radius:8px 0 0 8px;border-left:1px solid #fff4d175;background:#0002}
 .advent-match-scene .door-leaf strong{font:700 clamp(1.7rem,3vw,3rem) Georgia,serif;color:#fff0c8;text-shadow:0 2px 3px #241b14,0 0 8px #000b;line-height:1}
 .advent-match-scene .door-leaf small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
