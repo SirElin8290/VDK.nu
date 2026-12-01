@@ -360,3 +360,19 @@ html[data-theme=light] .entry-backdrop{display:none}
 .advent-today-button{display:none}@media(max-width:650px){.advent-today-button{display:block;width:100%;min-height:48px;margin:1rem 0 .4rem}.advent-match-scene .advent-door.is-open .door-leaf strong{font-size:1rem}}
 
 .advent-story-hide{display:none}.advent-prologue[open] .advent-story-show{display:none}.advent-prologue[open] .advent-story-hide{display:inline}.advent-prologue summary{min-height:44px;display:flex;align-items:center;gap:.5rem}.advent-prologue summary:before{content:'+';font-size:1.2rem}.advent-prologue[open] summary:before{content:'−'}.advent-story p:last-child,.advent-rhyme-note p{white-space:pre-line}.advent-story h3{font-size:clamp(1.05rem,3.8vw,1.4rem)}
+
+/* Keep the calendar in view; explanations are optional rather than stacked intro text. */
+.advent-calendar{padding:clamp(.8rem,1.5vw,1.2rem)}
+.advent-calendar>header{max-width:none;margin:0 0 1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;text-align:left;flex-wrap:wrap}
+.advent-heading .eyebrow{margin:0 0 .15rem;font-size:.7rem}.advent-calendar .advent-heading h2{margin:0;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05}
+.advent-quick-info{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:flex-start}.advent-quick-info details{margin:0;font-size:.9rem}.advent-quick-info summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#f5dc9a}.advent-quick-info details[open]{flex-basis:100%}.advent-quick-info details[open]>p{max-width:680px;line-height:1.6;margin:.5rem 0}.advent-quick-info:has(details[open]){flex-basis:100%}
+.advent-calendar>footer{margin-top:.7rem}.advent-calendar>footer #advent-count{margin:0 0 .4rem;font-size:.85rem}
+@media(min-width:900px){
+ .advent-calendar{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:.8rem 1.2rem;align-items:start}
+ .advent-calendar>header{grid-column:1/-1;margin:0}
+ .advent-calendar>.advent-match-scene{grid-column:1;grid-row:2;width:min(100%,calc((100dvh - 180px)*1.5));justify-self:center;align-self:start}
+ .advent-calendar>#advent-daily-story{grid-column:2;grid-row:2;margin:0;width:100%;max-width:none;padding:1rem}
+ .advent-calendar>#advent-daily-story h3{font-size:1.2rem;line-height:1.35}.advent-calendar>#advent-daily-story p:last-child{font-size:.95rem;line-height:1.75}
+ .advent-calendar>footer{grid-column:1/-1;margin:0;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}.advent-calendar>footer details[open]{flex-basis:100%}.advent-calendar>footer .advent-ending:not([hidden]){flex-basis:100%}
+}
+@media(max-width:899px){.advent-calendar>header{gap:.4rem;margin-bottom:.7rem}.advent-quick-info{gap:.25rem .8rem}.advent-story{margin:0 auto .8rem}.advent-quick-info summary{font-size:.85rem}}
