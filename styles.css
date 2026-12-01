@@ -391,3 +391,6 @@ html[data-theme=light] .entry-backdrop{display:none}
 @media(max-width:650px){#today-matches .filter-row{display:flex;flex-direction:column;gap:.7rem}#today-matches .field{width:100%;min-width:0}.calendar-period .button{flex:1;padding:.6rem;font-size:.9rem}.calendar-suggestions{max-height:240px}}
 
 #today-matches .filter-row{align-items:flex-start}
+
+/* Keep the news card steady while its stories rotate. */
+.news-slides{display:grid}.news-slide{grid-area:1/1;min-width:0}.news-slide[aria-hidden="true"]{visibility:hidden;pointer-events:none}.news-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.news-controls .button{min-width:44px;min-height:44px}.news-controls [data-news-count]{font-size:.875rem;white-space:nowrap}.news-controls [data-news="pause"]{margin-left:auto}
