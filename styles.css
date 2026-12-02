@@ -410,3 +410,5 @@ body:before{content:'';position:fixed;inset:0;height:100vh;height:100lvh;z-index
 :root[data-theme] .home-entry,:root[data-theme] .hero{background:transparent}
 :root[data-theme] .entry-backdrop,:root[data-theme] .hero>.hero-image,:root[data-theme] .hero:after{display:none}
 @media(max-width:700px){body:before{background-position:center,65% center}:root[data-theme=light] body:before{background-position:center,75% center}}
+
+.advent-ranking{padding:0;list-style:none;display:grid;gap:.5rem}.advent-ranking li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.8rem;border:1px solid currentColor;border-radius:8px;overflow-wrap:anywhere}.advent-ranking li.is-you{border-width:2px}.advent-ranking li>span{min-width:0}.advent-admin{margin:1rem 0}.advent-admin-member{padding:1rem 0;border-bottom:1px solid currentColor;overflow-wrap:anywhere}.advent-admin-member h4{margin:.5rem 0}.advent-admin-member p{margin-bottom:.5rem}.advent-standings{margin:1rem 0}
