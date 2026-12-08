@@ -13,5 +13,6 @@
 .christmas-bauble{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffb0a1 0%,#d9444a 23%,#ae142a 63%,#650c20 100%);box-shadow:inset -2px -3px 5px #4c091e55,0 2px 6px #0002}
 .christmas-bauble:before{content:'';position:absolute;bottom:calc(100% + 5px);left:50%;height:130px;width:1px;background:linear-gradient(transparent,#c6a066)}
 .christmas-bauble:after{content:'';position:absolute;bottom:calc(100% - 1px);left:calc(50% - 4px);width:8px;height:7px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#8f6c37,#efd399,#a78349)}
-@media(max-width:700px){.christmas-bauble{width:calc(var(--size)*.7);height:calc(var(--size)*.7)}.christmas-bauble:nth-child(n+3){display:none}.christmas-bauble:first-child{left:6%;top:23%}.christmas-bauble:nth-child(2){left:auto;right:5%;top:33%}}
+@media(max-width:700px){.christmas-bauble{width:calc(var(--size)*.7);height:calc(var(--size)*.7)}.christmas-bauble:nth-child(n+3){display:none}.christmas-bauble:first-child{left:0;top:23%}.christmas-bauble:nth-child(2){left:auto;right:0;top:33%}}
 @media print{.christmas-baubles{display:none}}
+

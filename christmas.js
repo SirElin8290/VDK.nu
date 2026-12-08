@@ -4,5 +4,6 @@ if(new Intl.DateTimeFormat('en',{timeZone:'Europe/Stockholm',month:'numeric'}).f
  document.querySelectorAll('.brand').forEach(el=>el.insertAdjacentHTML('beforeend',hat));
  const stars=document.createElement('div');stars.className='christmas-stars';stars.setAttribute('aria-hidden','true');stars.innerHTML=Array.from({length:22},(_,i)=>`<span class="${i<7?'hanging-star':'glitter-star'}" style="--x:${[2,97,8,92,17,82,50,4,95,11,88,24,76,36,64,6,94,15,85,32,68,48][i]}%;--y:${[18,28,47,63,12,16,5,75,82,32,40,89,74,8,92,55,14,95,53,65,35,97][i]}%;--size:${i<7?24+i%3*8:8+i%4*3}px;--delay:${-i*.7}s">${i%3===0?'✧':'✦'}</span>`).join('');document.body.append(stars);
  const baubles=document.createElement('div');baubles.className='christmas-baubles';baubles.setAttribute('aria-hidden','true');
- baubles.innerHTML=[[5,22,25],[94,32,28],[11,51,23],[89,67,26]].map(([x,y,size])=>`<i class="christmas-bauble" style="--x:${x}%;--y:${y}%;--size:${size}px"></i>`).join('');document.body.append(baubles);
+ baubles.innerHTML=[[3,22,25],[95,32,28],[3,51,23],[95,67,26]].map(([x,y,size])=>`<i class="christmas-bauble" style="--x:${x}%;--y:${y}%;--size:${size}px"></i>`).join('');document.body.append(baubles);
 }
+
