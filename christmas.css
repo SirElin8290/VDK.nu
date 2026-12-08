@@ -1,8 +1,11 @@
-.christmas-hat{position:absolute;width:52px;height:40px;top:-20px;left:-12px;transform:rotate(-16deg);pointer-events:none;z-index:1}
-.christmas-stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;color:#e5bd68}.christmas-stars span{position:absolute;top:125px;font-size:42px;text-shadow:0 0 20px #edbd6533;animation:advent-glow 5s ease-in-out infinite}.christmas-stars span:nth-child(1){left:2%}.christmas-stars span:nth-child(2){right:2%;top:310px;font-size:30px;animation-delay:2s}.christmas-stars span:nth-child(3){right:7%;top:155px;font-size:20px;animation-delay:1s}.christmas-stars span:before{content:'';position:absolute;bottom:80%;left:50%;width:1px;height:150px;background:linear-gradient(transparent,#d3ae6266)}
-.christmas-referee{position:fixed;bottom:12px;right:14px;width:154px;padding:8px 8px 5px;border:1px solid #d5b87566;border-radius:16px;background:#102b27f2;box-shadow:0 5px 24px #0002;z-index:12;color:#fff0d3;text-align:center;pointer-events:none}.christmas-referee svg{width:100%;display:block}.christmas-referee>span{display:block;font-size:11px;letter-spacing:.04em}.christmas-referee button{position:absolute;right:3px;top:0;width:28px;height:28px;border:0;background:transparent;color:inherit;font-size:22px;pointer-events:auto}.ginger-ref{transform-origin:50px 115px;animation:christmas-whistle 5s ease-in-out infinite}.snow-ref{transform-origin:137px 108px;animation:christmas-whistle 5s ease-in-out 1s infinite}
-@keyframes christmas-whistle{0%,65%,100%{transform:rotate(0)}75%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}}@keyframes advent-glow{0%,100%{opacity:.45}50%{opacity:.9}}
-:root[data-theme="light"] .christmas-referee{background:#fffaf0f5;color:#654616}:root[data-theme="light"] .christmas-stars{color:#98752c}
-@media(max-width:700px){.christmas-hat{width:39px;height:30px;top:-15px;left:-9px}.christmas-stars span:nth-child(2),.christmas-stars span:nth-child(3){display:none}.christmas-stars span{font-size:24px;top:180px}.christmas-referee{position:relative;bottom:auto;right:auto;margin:12px auto;width:140px;z-index:1}}
-@media(prefers-reduced-motion:reduce){.christmas-stars span,.ginger-ref,.snow-ref{animation:none}}@media print{.christmas-hat,.christmas-stars,.christmas-referee{display:none}}
-@media(max-width:700px){.site-header .christmas-hat{left:calc(50% - 61px)}}
+.christmas-hat{position:absolute;width:84px;height:61px;top:-29px;left:50%;transform:translateX(-50%) rotate(-8deg);pointer-events:none;z-index:1}
+.christmas-stars{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;color:#e5bd68}
+.christmas-stars span{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);line-height:1;text-shadow:0 0 12px #f4d18c77;animation:advent-glow 6s ease-in-out infinite;animation-delay:var(--delay)}
+.hanging-star:before{content:'';position:absolute;bottom:80%;left:50%;width:1px;height:90px;background:linear-gradient(transparent,#d3ae6260)}
+.christmas-stars .glitter-star{opacity:.5;animation:christmas-glitter 7s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes advent-glow{0%,100%{opacity:.28}50%{opacity:.8}}
+@keyframes christmas-glitter{0%,70%,100%{opacity:.12;transform:scale(.7)}35%{opacity:.8;transform:scale(1.12)}}
+:root[data-theme="light"] .christmas-stars{color:#98752c}
+@media(max-width:700px){.christmas-hat{width:64px;height:47px;top:-22px}.christmas-stars span{font-size:calc(var(--size)*.7)}.christmas-stars span:nth-child(n+14){display:none}.christmas-stars{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.christmas-stars span,.christmas-stars .glitter-star{animation:none;opacity:.4}}
+@media print{.christmas-hat,.christmas-stars{display:none}}
