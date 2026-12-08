@@ -133,7 +133,7 @@ export function createApp(options={}){
       }
       if(method!=='GET'&&method!=='HEAD')fail(405,'Metoden stöds inte.');
       // Only the public files are exposed; server source, database and environment never are.
-      const publicFiles=new Set(['/','/index.html','/styles.css','/app.js','/config.js','/theme.js','/demo-questions.js','/development.js','/statutes.js','/faq.js','/board-data.js','/domartavla.js']);
+      const publicFiles=new Set(['/','/index.html','/styles.css','/app.js','/config.js','/theme.js','/demo-questions.js','/development.js','/statutes.js','/faq.js','/board-data.js','/domartavla.js','/home-membership.js','/swish-payment.js','/community.js','/profile-journey.js','/journey-review.js','/journey.js','/boardroom.js','/meetings.js','/meeting-audio.js','/meeting-documents.js','/journey-map.js','/journey-map-data.js','/advent.js','/advent-story.js','/today-matches.js','/match-calendar.js']);
       if(path==='/innebandyregler'){res.writeHead(301,{Location:'/innebandyregler/'});return res.end();}
       if(path==='/member-rules'){res.writeHead(302,{Location:'/member-rules/'});return res.end();}
       if(path.startsWith('/member-rules/')){const u=auth(req);if(!u.roles.includes('ADMIN')&&!db.prepare("SELECT 1 FROM memberships WHERE user_id=? AND season=? AND category IN ('active','club','support') AND status='active' AND paid=1").get(u.id,season))fail(403,'Fullversionen kräver aktivt medlemskap, stödmedlemskap eller föreningsmedlemskap.');res.setHeader('Cache-Control','private, no-store');}
@@ -143,7 +143,7 @@ export function createApp(options={}){
       if(path.startsWith('/member-rules/')&&!file.startsWith(resolve(root,'innebandyregler')+sep))fail(404,'Filen hittades inte.');
       const info=await stat(file);if(!info.isFile())fail(404,'Filen hittades inte.');
       const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.pdf':'application/pdf','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
-      res.setHeader('Content-Security-Policy',`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' ${[...allowed].join(' ')}; media-src https:; object-src 'self'; base-uri 'self'; frame-ancestors ${extname(file)==='.pdf'?"'self'":"'none'"}`);
+      res.setHeader('Content-Security-Policy',`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.swish.nu ${[...allowed].join(' ')}; media-src https:; object-src 'self'; base-uri 'self'; frame-ancestors ${extname(file)==='.pdf'?"'self'":"'none'"}`);
       if(extname(file)==='.pdf')res.setHeader('X-Frame-Options','SAMEORIGIN');
       res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':path.startsWith('/member-rules/')?'private, no-store':'no-cache'});res.end(method==='HEAD'?undefined:await readFile(file));
     }catch(e){const status=e.status|| (e.code==='ENOENT'?404:500);if(status===500)console.error('VDK request failed:',e.message);json(status,{error:status===500?'Ett serverfel inträffade. Försök igen.':e.message});}
