@@ -10,7 +10,9 @@ export function swishDetails(category,payment={}){
  if(message.length>50)throw Error('Betalningsmeddelandet är för långt.');
  return {payee,amount,message};
 }
-export function swishLink(d){const u=new URL('https://app.swish.nu/1/p/sw/');u.search=new URLSearchParams({sw:d.payee,amt:String(d.amount),cur:'SEK',msg:d.message,src:'qr'});return u.href;}
+// Match the URL bytes produced by Swish's QR service. App links do not
+// necessarily apply HTML form decoding (where '+' means a space).
+export function swishLink(d){return 'https://app.swish.nu/1/p/sw/?'+Object.entries({sw:d.payee,amt:String(d.amount),cur:'SEK',msg:d.message,src:'qr'}).map(([key,value])=>`${key}=${encodeURIComponent(value)}`).join('&');}
 export function swishQrRequest(d){return {format:'png',size:500,payee:d.payee,amount:{value:d.amount,editable:false},message:{value:d.message,editable:false}};}
 export function swishPayment(category,payment){
  const d=swishDetails(category,payment),amount=new Intl.NumberFormat('sv-SE').format(d.amount);

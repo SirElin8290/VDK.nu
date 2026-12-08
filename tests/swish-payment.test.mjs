@@ -1,6 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {swishDetails,swishLink,swishQrRequest} from '../swish-payment.js';
+test('App link preserves spaces, Swedish letters and references in Swish URI format',()=>{
+ const d={payee:'1231494988',amount:100,message:'Stödmedlem 26/27 VDK-ABC123'};
+ assert.equal(swishLink(d),'https://app.swish.nu/1/p/sw/?sw=1231494988&amt=100&cur=SEK&msg=St%C3%B6dmedlem%2026%2F27%20VDK-ABC123&src=qr');
+});
 test('Swish link and externally requested QR use identical payment details for every category',()=>{
  for(const [category,fee] of [['active',100],['support',100],['club',1500],['business',1000],['gift',20]]){
   const d=swishDetails(category,{fee,season:'2026/27',reference:category==='gift'?'':'VDK-ABC12345',swishNumber:'123 149 49 88'}),u=new URL(swishLink(d)),q=swishQrRequest(d);
