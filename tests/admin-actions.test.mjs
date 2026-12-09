@@ -23,6 +23,19 @@ for(const [label,store,createApp] of [['Cloudflare',cloudStore,cloudApp],['local
   }
   return {db,user,session,request};
  }
+ test(label+': rejection requires admin, revokes temporary access and preserves payment and other accounts',async t=>{
+  const {db,user,session,request}=fixture(t);const admin=user('admin@example.test',['ADMIN']);const cookie=session(admin.id);
+  const target=user('pending@example.test',['MEMBER'],'pending',1);const old=session(target.id);const other=user('other@example.test');
+  const before=db.prepare('SELECT * FROM memberships WHERE id=?').get(target.membershipId);
+  assert.equal((await request('/admin/applications/'+target.membershipId+'/reject')).status,401);
+  assert.equal((await request('/admin/applications/'+target.membershipId+'/reject',old)).status,403);
+  assert.equal((await request('/admin/applications/'+target.membershipId+'/reject',cookie)).status,200);
+  assert.deepEqual({...db.prepare('SELECT * FROM memberships WHERE id=?').get(target.membershipId)},{...before,status:'rejected'});
+  assert.equal((await request('/me',old,{},'GET')).status,401);
+  assert.equal((await request('/admin/applications/'+target.membershipId+'/reject',cookie)).status,409);
+  assert.equal((await request('/admin/applications/'+other.membershipId+'/reject',cookie)).status,409);
+  assert.equal(db.prepare("SELECT count(*) n FROM audit WHERE action='membership_rejected'").get().n,1);
+ });
  test(label+': reactivation preserves account, payment, roles and other members, and does not revive old sessions',async t=>{
   const {db,user,session,request}=fixture(t);const owner=user('sorenjohansson@outlook.com',['ADMIN']);const cookie=session(owner.id);
   const alfred=user('affe.sarnehed@live.se',['MEMBER','VIDEO_COACH']);const other=user('other@example.test');const old=session(alfred.id);

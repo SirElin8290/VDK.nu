@@ -23,3 +23,16 @@ export function grantAdmin(db, id, admin, ownerEmail, season, fail, transaction,
     if (result.changes) audit(db, admin.id, 'role_ADMIN', id);
   });
 }
+
+export function rejectMembership(db, id, season, admin, fail, transaction, audit) {
+  const membership = db.prepare('SELECT * FROM memberships WHERE id=? AND season=?').get(id, season);
+  if (!membership) fail(404, 'Ansökan hittades inte.');
+  if (membership.user_id === admin.id) fail(400, 'Du kan inte avslå ditt eget medlemskap.');
+  if (membership.status !== 'pending') fail(409, 'Endast väntande ansökningar kan avslås.');
+  transaction(db, () => {
+    db.prepare("UPDATE memberships SET status='rejected' WHERE id=?").run(membership.id);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(membership.user_id);
+    db.prepare('DELETE FROM tokens WHERE membership_id=?').run(membership.id);
+    audit(db, admin.id, 'membership_rejected', membership.id);
+  });
+}
