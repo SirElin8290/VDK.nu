@@ -28,7 +28,7 @@ export function grantAdmin(db, id, admin, ownerEmail, season, fail, transaction,
 // Discover foreign keys so uploads and future dependent tables are cleaned as well.
 function eraseApplicant(db, userId) {
   const quote = value => '"'+value.replaceAll('"','""')+'"';
-  const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all().map(row => ({name:row.name,columns:db.prepare('PRAGMA table_info('+quote(row.name)+')').all(),keys:db.prepare('PRAGMA foreign_key_list('+quote(row.name)+')').all()}));
+  const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'").all().map(row => ({name:row.name,columns:db.prepare('PRAGMA table_info('+quote(row.name)+')').all(),keys:db.prepare('PRAGMA foreign_key_list('+quote(row.name)+')').all()}));
   const visited = new Set();
   function remove(table, row) {
     const key=table.name+':'+row.__erase_rowid;
