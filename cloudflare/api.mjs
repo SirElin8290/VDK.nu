@@ -1,3 +1,4 @@
+import {initializeCupTest,cupTestAction} from '../server/cup-test.mjs';
 import {privateAdventBank} from '../server/advent.mjs';
 import {initializeCommunity,communityAction} from '../server/community.mjs';
 import {journeyAction} from '../cloudflare/journey.mjs';
@@ -23,7 +24,7 @@ const defaultMailer=async({to,subject,html},env)=>{if(!env.RESEND_API_KEY||!env.
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createApp(options={}){
   const db=options.db;
-  initializeMemberTools(db);initializeCommunity(db);initializeMeetings(db);initializeBoardroom(db);
+  initializeCupTest(db);initializeMemberTools(db);initializeCommunity(db);initializeMeetings(db);initializeBoardroom(db);
   const season=options.season||options.env.SEASON||'2026/27';
   const origin=options.origin||options.env.PUBLIC_ORIGIN||'http://localhost:3000';
   const swishNumber=options.swishNumber||options.env.SWISH_NUMBER||'';
@@ -47,7 +48,7 @@ export function createApp(options={}){
       const url=new URL(req.url,origin);const path=url.pathname;const method=req.method;
       if(path.startsWith('/api/')){
         if(requestOrigin){if(!allowed.has(requestOrigin))fail(403,'Webbplatsens ursprung är inte tillåtet.');res.setHeader('Access-Control-Allow-Origin',requestOrigin);res.setHeader('Access-Control-Allow-Credentials','true');res.setHeader('Vary','Origin');}
-        if(method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});return res.end();}
+        if(method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Cup-Token'});return res.end();}
         if(!['GET','POST'].includes(method))fail(405,'Metoden stöds inte.');
         if(method==='POST'){
           if(!requestOrigin||!allowed.has(requestOrigin))fail(403,'Begäran måste komma från VDK:s webbplats.');
@@ -55,6 +56,7 @@ export function createApp(options={}){
         }
         const body=method==='POST'?await readBody(req,path==='/api/profile/photo'?2800000:(path==='/api/admin/documents'||(path==='/api/boardroom/documents'||/^\/api\/meetings\/[0-9a-f-]{36}\/documents$/.test(path)))?7500000:32768):{};
         if(/^\/api\/(dashboard|matches|statistics|regional-statistics|availability|commented-matches|coachings|coach-applications|coach\/work)(?:\/|$)/.test(path)){const u=auth(req);if(u.membershipCategory==='support'&&!u.roles.includes('ADMIN'))fail(403,'Den här funktionen ingår inte i stödmedlemskapet.');}
+        if(cupTestAction({db,path,method,body,req,json:(status,data)=>{json(status,data);return true;},fail,rate,auth,now:options.now?.()??Date.now()}))return;
         if(communityAction({db,path,method,body,req,requireMembership:requireMembership,json,fail,url,now:options.now?.()??Date.now(),adventBank:privateAdventBank(options.env||process.env)}))return;
         if(await journeyAction({db,path,req,auth,json,fail,body}))return;
         if(await boardroomAction({db,path,method,body,req,requireMembership:requireMembership,fail,json,res}))return;

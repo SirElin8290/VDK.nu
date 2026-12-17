@@ -1,3 +1,4 @@
+import {initializeCupTest,cupTestAction} from './cup-test.mjs';
 import {privateAdventBank} from '../server/advent.mjs';
 import {initializeCommunity,communityAction} from '../server/community.mjs';
 import {journeyAction} from '../cloudflare/journey.mjs';
@@ -24,7 +25,7 @@ const defaultMailer=async({to,subject,html})=>{if(!process.env.RESEND_API_KEY||!
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createApp(options={}){
   const db=options.db||openStore(process.env.DB_PATH||resolve(root,'data/vdk.sqlite'));
-  initializeMemberTools(db);initializeCommunity(db);initializeMeetings(db);initializeBoardroom(db);
+  initializeCupTest(db);initializeMemberTools(db);initializeCommunity(db);initializeMeetings(db);initializeBoardroom(db);
   const season=options.season||process.env.SEASON||'2026/27';
   const origin=options.origin||process.env.PUBLIC_ORIGIN||'http://localhost:3000';
   const swishNumber=options.swishNumber||process.env.SWISH_NUMBER||'';
@@ -49,13 +50,14 @@ export function createApp(options={}){
       const url=new URL(req.url,origin);const path=url.pathname;const method=req.method;
       if(path.startsWith('/api/')){
         if(requestOrigin){if(!allowed.has(requestOrigin))fail(403,'Webbplatsens ursprung är inte tillåtet.');res.setHeader('Access-Control-Allow-Origin',requestOrigin);res.setHeader('Access-Control-Allow-Credentials','true');res.setHeader('Vary','Origin');}
-        if(method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});return res.end();}
+        if(method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Cup-Token'});return res.end();}
         if(!['GET','POST'].includes(method))fail(405,'Metoden stöds inte.');
         if(method==='POST'){
           if(!requestOrigin||!allowed.has(requestOrigin))fail(403,'Begäran måste komma från VDK:s webbplats.');
           if(!(req.headers['content-type']||'').startsWith('application/json'))fail(415,'JSON krävs.');
         }
         const body=method==='POST'?await readBody(req,path==='/api/profile/photo'?2800000:(path==='/api/boardroom/documents'||/^\/api\/meetings\/[0-9a-f-]{36}\/documents$/.test(path))?7500000:32768):{};
+        if(cupTestAction({db,path,method,body,req,json:(status,data)=>{json(status,data);return true;},fail,rate,auth,now:options.now?.()??Date.now()}))return;
         if(communityAction({db,path,method,body,req,requireMembership:auth,json,fail,url,now:options.now?.()??Date.now(),adventBank:privateAdventBank(options.env||process.env)}))return;
         if(await journeyAction({db,path,req,auth,json,fail,body}))return;
         if(await boardroomAction({db,path,method,body,req,requireMembership:auth,fail,json,res}))return;
@@ -134,12 +136,12 @@ export function createApp(options={}){
       }
       if(method!=='GET'&&method!=='HEAD')fail(405,'Metoden stöds inte.');
       // Only the public files are exposed; server source, database and environment never are.
-      const publicFiles=new Set(['/','/index.html','/styles.css','/app.js','/config.js','/theme.js','/demo-questions.js','/development.js','/statutes.js','/faq.js','/board-data.js','/domartavla.js','/home-membership.js','/swish-payment.js','/community.js','/profile-journey.js','/journey-review.js','/journey.js','/boardroom.js','/meetings.js','/meeting-audio.js','/meeting-documents.js','/journey-map.js','/journey-map-data.js','/advent.js','/advent-story.js','/today-matches.js','/match-calendar.js']);
+      const publicFiles=new Set(['/cup-wfc-2027/','/cup-wfc-2027/index.html','/cup-test.html','/cup-test.js','/cup-test.css','/','/index.html','/styles.css','/app.js','/config.js','/theme.js','/demo-questions.js','/development.js','/statutes.js','/faq.js','/board-data.js','/domartavla.js','/home-membership.js','/swish-payment.js','/community.js','/profile-journey.js','/journey-review.js','/journey.js','/boardroom.js','/meetings.js','/meeting-audio.js','/meeting-documents.js','/journey-map.js','/journey-map-data.js','/advent.js','/advent-story.js','/today-matches.js','/match-calendar.js']);
       if(path==='/innebandyregler'){res.writeHead(301,{Location:'/innebandyregler/'});return res.end();}
       if(path==='/member-rules'){res.writeHead(302,{Location:'/member-rules/'});return res.end();}
       if(path.startsWith('/member-rules/')){const u=auth(req);if(!u.roles.includes('ADMIN')&&!db.prepare("SELECT 1 FROM memberships WHERE user_id=? AND season=? AND category IN ('active','club','support') AND status='active' AND paid=1").get(u.id,season))fail(403,'Fullversionen kräver aktivt medlemskap, stödmedlemskap eller föreningsmedlemskap.');res.setHeader('Cache-Control','private, no-store');}
       if(!publicFiles.has(path)&&!path.startsWith('/assets/')&&!['/innebandyregler/','/innebandyregler/index.html'].includes(path)&&!path.startsWith('/member-rules/'))fail(404,'Sidan hittades inte.');
-      const file=resolve(root,path==='/'?'index.html':['/innebandyregler/','/innebandyregler/index.html'].includes(path)?'rule-demo/index.html':path.startsWith('/member-rules/')?'innebandyregler/'+(path.slice('/member-rules/'.length)||'index.html'):'.'+decodeURIComponent(path));if(!file.startsWith(root.endsWith(sep)?root:root+sep))fail(403,'Åtkomst nekad.');
+      const file=resolve(root,path.startsWith('/cup-wfc-2027/')?'cup-test.html':path==='/'?'index.html':['/innebandyregler/','/innebandyregler/index.html'].includes(path)?'rule-demo/index.html':path.startsWith('/member-rules/')?'innebandyregler/'+(path.slice('/member-rules/'.length)||'index.html'):'.'+decodeURIComponent(path));if(!file.startsWith(root.endsWith(sep)?root:root+sep))fail(403,'Åtkomst nekad.');
       if(path.startsWith('/assets/')&&!file.startsWith(resolve(root,'assets')+sep))fail(404,'Filen hittades inte.');
       if(path.startsWith('/member-rules/')&&!file.startsWith(resolve(root,'innebandyregler')+sep))fail(404,'Filen hittades inte.');
       const info=await stat(file);if(!info.isFile())fail(404,'Filen hittades inte.');
