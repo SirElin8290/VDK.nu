@@ -6,7 +6,7 @@ export function swishDetails(category,payment={}){
  const amount=Number(payment.fee??(category==='club'?1500:category==='business'?1000:100));
  if(!/^123\d{7}$/.test(payee)||!Number.isSafeInteger(amount)||amount<1||amount>150000)throw Error('Kontrollera Swishnummer och belopp (1–150 000 kr).');
  const season=String(payment.season||'2026/27').replace(/^(\d{2})(\d{2})\/(\d{2})$/,'$2/$3');
- const message=[labels[category]||labels.active,category==='gift'?'2026':season,payment.reference||''].filter(Boolean).join(' ');
+ const message=[(category==='active'&&payment.activeLabel)||labels[category]||labels.active,category==='gift'?'2026':season,payment.reference||''].filter(Boolean).join(' ');
  if(message.length>50)throw Error('Betalningsmeddelandet är för långt.');
  return {payee,amount,message};
 }
