@@ -31,7 +31,7 @@ export const publicFaq = [
     "answer": [
       {
         "type": "paragraph",
-        "text": "Som aktiv medlem blir du en del av Värmlands domargemenskap och får tillgång till VDK:s medlemsverktyg."
+        "text": "Som aktiv domare blir du en del av Värmlands domargemenskap och får tillgång till VDK:s medlemsverktyg."
       },
       {
         "type": "paragraph",
@@ -57,7 +57,7 @@ export const publicFaq = [
     ]
   },
   {
-    "question": "Vad kostar det att vara aktiv medlem?",
+    "question": "Vad kostar det att vara aktiv domare?",
     "answer": [
       {
         "type": "paragraph",
@@ -101,7 +101,7 @@ export const publicFaq = [
       },
       {
         "type": "paragraph",
-        "text": "Registrera din ansökan och betala med Swish. Aktiveringsmejlet från konto@vdk.nu skickas direkt vid registreringen. Mejlet kan ta några minuter; kontrollera även skräpposten. Via länken väljer du lösenord och får tillfällig åtkomst motsvarande stödmedlem. När VDK har kontrollerat betalningen och godkänt medlemskapet öppnas den sökta medlemsbehörigheten. Tillgången till verktyg följer medlemskategori; hela regelgeneratorn är för aktiva medlemmar, stödmedlemmar och föreningsmedlemmar."
+        "text": "Registrera din ansökan och betala med Swish. Aktiveringsmejlet från konto@vdk.nu skickas direkt vid registreringen. Mejlet kan ta några minuter; kontrollera även skräpposten. Via länken väljer du lösenord och får tillfällig åtkomst motsvarande stödmedlem. När VDK har kontrollerat betalningen och godkänt medlemskapet öppnas den sökta medlemsbehörigheten. Tillgången till verktyg följer medlemskategori; hela regelgeneratorn är för aktiva domare, stödmedlemmar och föreningsmedlemmar."
       }
     ]
   },
@@ -198,7 +198,7 @@ export const publicFaq = [
     "answer": [
       {
         "type": "paragraph",
-        "text": "Stödmedlemskap är till för personer som vill stödja VDK och Värmlands domarkår utan att vara aktiv domarmedlem."
+        "text": "Stödmedlemskap är till för personer som vill stödja VDK och Värmlands domarkår utan att vara aktiv domare."
       },
       {
         "type": "paragraph",
@@ -416,7 +416,7 @@ export const publicFaq = [
     "answer": [
       {
         "type": "paragraph",
-        "text": "Ja, idéer och förslag är välkomna. Skriv till kontakt@vdk.nu eller kontakta styrelsen. Aktiva medlemmars rösträtt och stödmedlemmars yttrande- och förslagsrätt följer stadgarna."
+        "text": "Ja, idéer och förslag är välkomna. Skriv till kontakt@vdk.nu eller kontakta styrelsen. Aktiva domares rösträtt och stödmedlemmars yttrande- och förslagsrätt följer stadgarna."
       }
     ],
     "link": {

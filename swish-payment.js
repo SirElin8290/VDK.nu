@@ -1,5 +1,5 @@
 const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const labels={active:'Aktiv medlem',support:'Stödmedlem',club:'Föreningsmedlem',business:'Företagsgåva',gift:'Julgåva VDK'};
+const labels={active:'Aktiv domare',support:'Stödmedlem',club:'Föreningsmedlem',business:'Företagsgåva',gift:'Julgåva VDK'};
 export const swishQrService='https://api.swish.nu/qr/v2/prefilled';
 export function swishDetails(category,payment={}){
  const payee=String(payment.swishNumber||'1231494988').replace(/\s/g,'');
