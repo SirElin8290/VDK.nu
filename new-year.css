@@ -1,0 +1,52 @@
+.new-year-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  padding: clamp(1.2rem, 3vw, 2rem) 1rem;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(ellipse at 75% 100%, #50400f 0%, transparent 58%), #100f10;
+  border-block: 1px solid #e6b62566;
+}
+.new-year-greeting p {
+  margin: 0 0 .28rem;
+  font-size: .82rem;
+  letter-spacing: .09em;
+  color: #f0dfaf;
+}
+.new-year-greeting strong {
+  display: block;
+  line-height: 1.05;
+  font-size: clamp(2.15rem, 5vw, 3.65rem);
+  letter-spacing: -.04em;
+}
+.new-year-year {
+  color: #ffd239;
+  font-size: clamp(2.4rem, 6vw, 4.65rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.new-year-firework {
+  position: absolute;
+  z-index: -1;
+  width: clamp(6rem, 18vw, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: .57;
+  background: repeating-conic-gradient(from 6deg, transparent 0 15deg, #fbbb39 16deg 17deg, #fff4b6 18deg, transparent 19deg 30deg);
+  mask-image: repeating-radial-gradient(circle, transparent 0 15%, #000 19% 23%, transparent 27% 31%, #000 33% 35%, transparent 38% 100%);
+}
+.new-year-firework-left { left: 3%; top: -30%; }
+.new-year-firework-right { right: 3%; bottom: -42%; transform: rotate(15deg); }
+@media (max-width: 550px) {
+  .new-year-banner { gap: .65rem 1rem; }
+  .new-year-firework-left { left: -1rem; }
+  .new-year-firework-right { right: -1rem; }
+}
+@media print { .new-year-banner { display: none; } }
