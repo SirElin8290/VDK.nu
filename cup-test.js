@@ -91,8 +91,18 @@ function result(d){
  <section class="card membership"><h2>Träna regler med VDK</h2>
  <p>Värmlands Domarkollektiv samlar innebandydomare och hjälper fler att utvecklas som domare.</p>
  <p>Som stödmedlem får du tillgång till VDK:s regelgenerator på Mina sidor och kan träna regler när du vill och hur mycket du vill.</p>
- <p><strong>Stödmedlem kostar 100 kr för säsongen 2026/27.</strong></p><a href="/#/medlemskap/stodmedlem">Så blir du stödmedlem</a></section>
+ <p><strong>Stödmedlem kostar 100 kr för säsongen 2026/27.</strong></p><button class="outline" id="membership-info">Så blir du stödmedlem</button></section>
  <button class="primary-action" id="standings">Se resultattavlan</button>`);
+ click('standings',leaderboard);
+ click('membership-info',membershipInfo);
+}
+function membershipInfo(){
+ show(`<p class="eyebrow">Cupquizet · Värmlands Domarkollektiv</p><h1>Stödmedlem</h1>
+ <p>För dig som vill stötta domarna och bidra till en positiv innebandymiljö i Värmland.</p>
+ <section class="card membership"><h2>Du behöver inte stå på planen för att göra skillnad</h2><p>Som stödmedlem hjälper du VDK att skapa gemenskap, uppmuntra domare och arbeta för respekt i hallarna. Du kan vara förälder, ledare, tidigare domare eller helt enkelt någon som tycker att domarnas arbete är viktigt.</p><h2>Förslag och idéer är välkomna</h2><p>Du har möjlighet att komma med förslag och bidra med dina erfarenheter. Stödmedlemskapet ger ingen rösträtt. Medlemsrättigheterna regleras i VDK:s stadgar.</p><h2>Varför ditt stöd är viktigt</h2><p>Bakom varje match finns människor som behöver känna sig trygga i sitt uppdrag. Ditt stöd hjälper oss att bygga ett nätverk där domare får uppmuntran, kunskapsutbyte och kollegor att vända sig till.</p>
+ <h2>Träna regler när du vill</h2><p>Som stödmedlem har du tillgång till VDK:s regelgenerator på Mina sidor.</p>
+ <p><strong>100 kr för säsongen 2026/27.</strong></p><a class="button outline" href="/#/medlemskap/stodmedlem" target="_blank" rel="noopener">Ansök om stödmedlemskap (ny flik)</a></section>
+ <button class="primary-action" id="standings">Till resultattavlan</button>`);
  click('standings',leaderboard);
 }
 async function leaderboard(){
