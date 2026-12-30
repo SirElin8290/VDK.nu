@@ -15,7 +15,26 @@
       "r": "Tekning.",
       "e": "När inget lag kan tilldömas någon annan fast situation återupptas spelet med tekning.",
       "s": "Regel 502.2",
-      "t": "Börja alltid med att identifiera vad som orsakade avblåsningen."
+      "t": "Börja alltid med att identifiera vad som orsakade avblåsningen.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 4,
+      "c": "Tekning",
+      "n": false,
+      "q": "Får en tekning gå direkt i mål?",
+      "a": [
+        "Ja",
+        "Nej",
+        "Endast i förlängning",
+        "Endast om målvakten rör bollen"
+      ],
+      "x": 0,
+      "r": "Ja, direkt mål är tillåtet.",
+      "e": "Regelboken anger uttryckligen att en tekning får gå direkt i mål.",
+      "s": "Regel 502.6",
+      "t": "Direktmål är tillåtet vid tekning, inslag och frislag.",
+      "difficulty": "easy"
     },
     {
       "id": 9,
@@ -32,41 +51,62 @@
       "r": "Minst 3 meter, klubban inräknad.",
       "e": "Avståndet gäller utan uppmaning från domarna.",
       "s": "Regel 504.3",
-      "t": "3 meter gäller både inslag och frislag."
+      "t": "3 meter gäller både inslag och frislag.",
+      "difficulty": "easy"
     },
     {
-      "id": 19,
-      "c": "Frislagsförseelser",
+      "id": 10,
+      "c": "Inslag och frislag",
       "n": false,
-      "q": "En spelare stoppar bollen med låret över knähöjd utan att det är farligt. Domslut?",
+      "q": "Hur ska bollen sättas i spel vid ett inslag?",
       "a": [
-        "Spela vidare",
-        "Frislag",
-        "Mindre lagstraff",
-        "Tekning"
+        "Slås med klubban – inte dras eller lyftas",
+        "Får dras men inte lyftas",
+        "Får sparkas",
+        "Valfritt så länge den ligger still"
       ],
       "x": 0,
-      "r": "Spela vidare.",
-      "e": "Att stoppa bollen med låret räknas inte som spel över knähöjd, så länge det inte bedöms farligt.",
-      "s": "Regel 507.4",
-      "t": "Lår är inte automatiskt hög boll."
+      "r": "Bollen ska slås med klubban.",
+      "e": "Vid inslag ska bollen slås, inte dras eller lyftas.",
+      "s": "Regel 504.4",
+      "t": "Samma utförandekrav gäller frislag.",
+      "difficulty": "easy"
     },
     {
-      "id": 24,
+      "id": 26,
       "c": "Målvakt",
       "n": false,
-      "q": "Målvakten kastar bollen över mittlinjen utan att den först rör golv, sarg, spelare eller utrustning. Domslut?",
+      "q": "En avsiktlig passning från en medspelare tas med händerna av målvakten i målområdet. Domslut?",
       "a": [
         "Frislag",
+        "Straffslag alltid",
         "Tekning",
-        "Inslag",
         "Spela vidare"
       ],
       "x": 0,
       "r": "Frislag.",
-      "e": "Hela bollen får inte passera mittlinjen direkt från målvaktens kast eller spark.",
-      "s": "Regel 507.14",
-      "t": "En beröring av golv, sarg, spelare eller utrustning före mittlinjen gör utkastet tillåtet."
+      "e": "Målvakten får inte med händer eller armar ta emot en avsiktlig passning från en medspelare.",
+      "s": "Regel 507.17",
+      "t": "En passning till målvakten betraktas aldrig som en målsituation och leder därför inte till straffslag.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 28,
+      "c": "Frislagsförseelser",
+      "n": false,
+      "q": "En utespelare spelar bollen med huvudet. Domslut?",
+      "a": [
+        "Frislag",
+        "Mindre lagstraff",
+        "Tekning",
+        "Spela vidare"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "En utespelare får inte stoppa eller spela bollen med huvudet.",
+      "s": "Regel 507.21",
+      "t": "Nick är en frislagsförseelse.",
+      "difficulty": "easy"
     },
     {
       "id": 30,
@@ -83,24 +123,8 @@
       "r": "Från en tänkt punkt fem meter från mittlinjen.",
       "e": "Straffpunkten är flyttad till en tänkt punkt fem meter från mittlinjen, centrerad mellan långsidorna.",
       "s": "Regel 508.2",
-      "t": "Detta motsvarar byteszonens start."
-    },
-    {
-      "id": 35,
-      "c": "Straffslag",
-      "n": false,
-      "q": "Icke felande lag gör korrekt mål under ett avvaktande straffslag. Vad händer med straffslaget?",
-      "a": [
-        "Målet godkänns och straffslaget verkställs inte",
-        "Målet underkänns och straffslag utförs",
-        "Både mål och straffslag",
-        "Tekning utan mål"
-      ],
-      "x": 0,
-      "r": "Mål – inget straffslag.",
-      "e": "Ett korrekt mål under avvaktande straffslag ersätter straffslaget.",
-      "s": "Regel 509.2",
-      "t": "Utvisningar som hör till andra förseelser kan fortfarande behöva hanteras."
+      "t": "Detta motsvarar byteszonens start.",
+      "difficulty": "easy"
     },
     {
       "id": 43,
@@ -117,7 +141,8 @@
       "r": "Högst fem ledare.",
       "e": "Respektive lag får notera maximalt fem ledare.",
       "s": "Regel 305.1",
-      "t": "Antalet är oförändrat i matchprotokollet men placeringen i zonen har förtydligats."
+      "t": "Antalet är oförändrat i matchprotokollet men placeringen i zonen har förtydligats.",
+      "difficulty": "easy"
     },
     {
       "id": 52,
@@ -134,24 +159,8 @@
       "r": "Nej.",
       "e": "Smycken är inte tillåtna och tejp får inte användas för att täcka dem.",
       "s": "Regel 405.1",
-      "t": "Säkerhetsregeln gäller halsband, ringar, armband, läder- och gummiband med mera."
-    },
-    {
-      "id": 54,
-      "c": "Utrustning",
-      "n": true,
-      "q": "Får spelare i samma lag använda olika modeller av strumpor?",
-      "a": [
-        "Ja, om färgen är densamma",
-        "Nej, de måste vara identiska",
-        "Ja, färgen får också skilja",
-        "Endast målvakten får avvika"
-      ],
-      "x": 0,
-      "r": "Ja, samma färg krävs.",
-      "e": "Spelare får använda olika strumpor men färgen ska vara samma.",
-      "s": "Regel 404.1",
-      "t": "Modell kan skilja – färg får inte göra det."
+      "t": "Säkerhetsregeln gäller halsband, ringar, armband, läder- och gummiband med mera.",
+      "difficulty": "easy"
     },
     {
       "id": 58,
@@ -168,7 +177,188 @@
       "r": "Ja.",
       "e": "Ett mål är korrekt när bollen kastats av målvakten och går in utan föregående förseelse.",
       "s": "Regel 702.1",
-      "t": "2026 års regelbok uttrycker målvaktens möjlighet att göra mål tydligt."
+      "t": "2026 års regelbok uttrycker målvaktens möjlighet att göra mål tydligt.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 17,
+      "c": "Frislagsförseelser",
+      "n": true,
+      "q": "En spelare använder handen för att föra undan en motståndares klubba utan att greppa den. Domslut?",
+      "a": [
+        "Frislag för fasthållning",
+        "Ingen åtgärd",
+        "Mindre lagstraff alltid",
+        "Tekning"
+      ],
+      "x": 0,
+      "r": "Frislag för fasthållning.",
+      "e": "Att med arm eller hand föra undan motståndarens klubba utan att greppa den räknas som fasthållning på frislagsnivå.",
+      "s": "Regel 507.2",
+      "t": "Om spelaren saknar chans att nå bollen eller vinner betydande fördel kan nivån bli mindre lagstraff.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 18,
+      "c": "Frislagsförseelser",
+      "n": false,
+      "q": "En utespelare gör en skottfint där klubban förs över midjehöjd och en motståndare riskerar att träffas. Domslut?",
+      "a": [
+        "Frislag för hög klubba",
+        "Spela vidare",
+        "Mindre lagstraff automatiskt",
+        "Straffslag"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "Skottfint omfattas av bestämmelsen om hög sving. Hög sving är bara tillåten när ingen annan riskerar att träffas.",
+      "s": "Regel 507.3",
+      "t": "Bedöm både höjd och närhet/risk.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 24,
+      "c": "Målvakt",
+      "n": false,
+      "q": "Målvakten kastar bollen över mittlinjen utan att den först rör golv, sarg, spelare eller utrustning. Domslut?",
+      "a": [
+        "Frislag",
+        "Tekning",
+        "Inslag",
+        "Spela vidare"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "Hela bollen får inte passera mittlinjen direkt från målvaktens kast eller spark.",
+      "s": "Regel 507.14",
+      "t": "En beröring av golv, sarg, spelare eller utrustning före mittlinjen gör utkastet tillåtet.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 32,
+      "c": "Straffslag",
+      "n": true,
+      "q": "Under ett straffslag stannar både spelaren och bollen samtidigt. Är det tillåtet?",
+      "a": [
+        "Nej",
+        "Ja, en gång",
+        "Ja, om bollen ligger på bladet",
+        "Endast i sudden death"
+      ],
+      "x": 0,
+      "r": "Nej.",
+      "e": "Spelaren och bollen får inte stanna eller samtidigt byta riktning bort från målburen.",
+      "s": "Regel 508.4",
+      "t": "Kontinuerlig rörelse gäller både spelaren och bollen tillsammans.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 35,
+      "c": "Straffslag",
+      "n": false,
+      "q": "Icke felande lag gör korrekt mål under ett avvaktande straffslag. Vad händer med straffslaget?",
+      "a": [
+        "Målet godkänns och straffslaget verkställs inte",
+        "Målet underkänns och straffslag utförs",
+        "Både mål och straffslag",
+        "Tekning utan mål"
+      ],
+      "x": 0,
+      "r": "Mål – inget straffslag.",
+      "e": "Ett korrekt mål under avvaktande straffslag ersätter straffslaget.",
+      "s": "Regel 509.2",
+      "t": "Utvisningar som hör till andra förseelser kan fortfarande behöva hanteras.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 38,
+      "c": "Utvisningar",
+      "n": true,
+      "q": "En anfallare gör inte en rimlig ansträngning för att undvika fysisk kontakt med målvakten i målområdet. Kontakten är inte försumbar. Påföljd?",
+      "a": [
+        "Mindre lagstraff",
+        "Frislag endast",
+        "Större lagstraff alltid",
+        "Ingen åtgärd"
+      ],
+      "x": 0,
+      "r": "Mindre lagstraff.",
+      "e": "Oaktsam målvaktskontakt där anfallaren inte försöker undvika kontakten leder till mindre lagstraff.",
+      "s": "Regel 605.6",
+      "t": "Försumbar kontakt är undantagen.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 47,
+      "c": "Utvisningar",
+      "n": true,
+      "q": "Sammanfallande lika lagstraff utdöms i båda lagen i samma avbrott. Hur påverkar de numerären?",
+      "a": [
+        "De påverkar inte antalet spelare på planen",
+        "Båda lagen spelar med en färre",
+        "Hemmalaget spelar med en färre",
+        "De stryks helt ur protokollet"
+      ],
+      "x": 0,
+      "r": "Numerären påverkas inte.",
+      "e": "Sammanfallande lagstraff hanteras som personliga straff men ska noteras i protokollet.",
+      "s": "Regel 603.9",
+      "t": "Endast den faktiska skillnaden mellan lagens straff påverkar numerären.",
+      "difficulty": "hard"
+    },
+    {
+      "id": 51,
+      "c": "Avvaktande utvisning",
+      "n": true,
+      "q": "Ska en avvaktande utvisning verkställas om perioden eller matchen tar slut innan felande lag tar kontroll?",
+      "a": [
+        "Ja",
+        "Nej",
+        "Bara vid periodslut",
+        "Bara om det är större lagstraff"
+      ],
+      "x": 0,
+      "r": "Ja.",
+      "e": "Avvaktande utvisning ska verkställas även vid period- och matchslut.",
+      "s": "Regel 602.2",
+      "t": "Notera och verkställ även när speltiden tar slut.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 63,
+      "c": "Ledare och personliga straff",
+      "n": true,
+      "q": "En ledare får 10 minuter personligt straff. Vad ska ledaren göra?",
+      "a": [
+        "Omedelbart gå till omklädningsrummet och inte delta mer",
+        "Sitta tio minuter på utvisningsbänken",
+        "Stå bakom bänken utan att coacha",
+        "Lämna hallen i exakt tio minuter"
+      ],
+      "x": 0,
+      "r": "Gå till omklädningsrummet.",
+      "e": "Ledaren får inte delta mer i matchen. Lagkaptenen utser en inte redan utvisad utespelare som sitter av lagstraffet.",
+      "s": "Regel 608.2",
+      "t": "Personligt straff för ledare hanteras annorlunda än för spelare.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 37,
+      "c": "Straffslag",
+      "n": false,
+      "q": "Ett frislag slås direkt mot mål och en försvarande utespelare befinner sig i målvaktsområdet. Domslut?",
+      "a": [
+        "Straffslag",
+        "Nytt frislag",
+        "Mindre lagstraff endast",
+        "Spela vidare"
+      ],
+      "x": 0,
+      "r": "Straffslag.",
+      "e": "Direkt frislag mot mål med försvarande utespelare i målvaktsområdet är ett uttryckligt straffslagsfall.",
+      "s": "Regel 507.8 och 510.1",
+      "t": "Här krävs inte en separat bedömning av om situationen var en målsituation.",
+      "difficulty": "hard"
     }
   ],
   [
@@ -187,7 +377,8 @@
       "r": "Bortalaget väljer.",
       "e": "På mittlinjen väljer bortalagets tekare vilken sida om bollen klubban placeras.",
       "s": "Regel 502.5",
-      "t": "Skilj mittlinjen från övriga tekningspunkter."
+      "t": "Skilj mittlinjen från övriga tekningspunkter.",
+      "difficulty": "easy"
     },
     {
       "id": 5,
@@ -204,196 +395,8 @@
       "r": "Tekning.",
       "e": "När domaren träffas och spelet märkbart påverkas räknas det som en onaturlig situation.",
       "s": "Regel 503.6",
-      "t": "En domarträff i sig räcker inte – spelet ska märkbart påverkas."
-    },
-    {
-      "id": 10,
-      "c": "Inslag och frislag",
-      "n": false,
-      "q": "Hur ska bollen sättas i spel vid ett inslag?",
-      "a": [
-        "Slås med klubban – inte dras eller lyftas",
-        "Får dras men inte lyftas",
-        "Får sparkas",
-        "Valfritt så länge den ligger still"
-      ],
-      "x": 0,
-      "r": "Bollen ska slås med klubban.",
-      "e": "Vid inslag ska bollen slås, inte dras eller lyftas.",
-      "s": "Regel 504.4",
-      "t": "Samma utförandekrav gäller frislag."
-    },
-    {
-      "id": 14,
-      "c": "Inslag och frislag",
-      "n": false,
-      "q": "Hur nära målvaktsområdet får ett frislag som närmast placeras?",
-      "a": [
-        "3,5 meter",
-        "3 meter",
-        "1,5 meter",
-        "5 meter"
-      ],
-      "x": 0,
-      "r": "3,5 meter från målvaktsområdet.",
-      "e": "Frislag får inte placeras närmare målvaktsområdet än 3,5 meter.",
-      "s": "Regel 506.2",
-      "t": "Det ger 0,5 meter till muren och därefter 3 meter till bollen."
-    },
-    {
-      "id": 20,
-      "c": "Frislagsförseelser",
-      "n": false,
-      "q": "Två spelare är i kamp om bollen. Den ena tränger undan den andra på annat sätt än skuldra mot skuldra. Domslut?",
-      "a": [
-        "Frislag",
-        "Spela vidare",
-        "Tekning",
-        "Alltid större lagstraff"
-      ],
-      "x": 0,
-      "r": "Frislag.",
-      "e": "Otillåten trängning i kamp om bollen leder till frislag.",
-      "s": "Regel 507.6",
-      "t": "Korrekt trängning förutsätter skuldra mot skuldra."
-    },
-    {
-      "id": 25,
-      "c": "Målvakt",
-      "n": false,
-      "q": "Målvakten håller bollen under kontroll i fyra sekunder. Domslut?",
-      "a": [
-        "Frislag",
-        "Mindre lagstraff",
-        "Tekning",
-        "Spela vidare"
-      ],
-      "x": 0,
-      "r": "Frislag.",
-      "e": "Målvakten får kontrollera bollen i högst tre sekunder.",
-      "s": "Regel 507.16",
-      "t": "Att lägga ner och ta upp bollen bryter inte kontrolltiden."
-    },
-    {
-      "id": 28,
-      "c": "Frislagsförseelser",
-      "n": false,
-      "q": "En utespelare spelar bollen med huvudet. Domslut?",
-      "a": [
-        "Frislag",
-        "Mindre lagstraff",
-        "Tekning",
-        "Spela vidare"
-      ],
-      "x": 0,
-      "r": "Frislag.",
-      "e": "En utespelare får inte stoppa eller spela bollen med huvudet.",
-      "s": "Regel 507.21",
-      "t": "Nick är en frislagsförseelse."
-    },
-    {
-      "id": 34,
-      "c": "Straffslag",
-      "n": false,
-      "q": "Straffbollen träffar ribban, därefter målvakten och går sedan in framifrån utan att passera den förlängda mållinjen. Domslut?",
-      "a": [
-        "Mål",
-        "Inte mål",
-        "Nytt straffslag",
-        "Tekning utan mål"
-      ],
-      "x": 0,
-      "r": "Målet godkänns.",
-      "e": "Bollen får gå via målram och målvakt in i mål, så länge den inte först passerat den förlängda mållinjen.",
-      "s": "Regel 508.4",
-      "t": "Straffslaget är över när bollen passerar den förlängda mållinjen."
-    },
-    {
-      "id": 41,
-      "c": "Byteszonen",
-      "n": true,
-      "q": "En avbytare står med foten på sargen utan att spelet påverkas. Hur bedöms detta?",
-      "a": [
-        "För många spelare – mindre lagstraff",
-        "Endast muntlig tillsägelse utan möjlighet till straff",
-        "Frislag",
-        "Ingen åtgärd"
-      ],
-      "x": 0,
-      "r": "Mindre lagstraff för för många spelare.",
-      "e": "Att passera sargens vertikalplan med kropp eller utrustning räknas som för många spelare oavsett spelpåverkan.",
-      "s": "Regel 605.16",
-      "t": "Endast en spelare ska utvisas."
-    },
-    {
-      "id": 53,
-      "c": "Utrustning",
-      "n": true,
-      "q": "En spelare har synligt blod på matchstället. Vad krävs innan fortsatt spel?",
-      "a": [
-        "Blodet ska tvättas bort eller utrustningen bytas",
-        "Det räcker att täcka fläcken",
-        "Ingen åtgärd om spelaren mår bra",
-        "Endast domaren behöver informeras"
-      ],
-      "x": 0,
-      "r": "Tvätta bort eller byt utrustningen.",
-      "e": "Synligt blod ska avlägsnas eller den berörda utrustningen bytas.",
-      "s": "Regel 401.1",
-      "t": "Detta ingår i 2026 års förtydliganden."
-    }
-  ],
-  [
-    {
-      "id": 2,
-      "c": "Tekning",
-      "n": true,
-      "q": "En spelare har utsetts att genomföra tekningen. Får laget därefter byta ut just den spelaren före tekningen?",
-      "a": [
-        "Nej",
-        "Ja, alltid",
-        "Ja, men bara hemmalaget",
-        "Ja, efter domarens andra signal"
-      ],
-      "x": 0,
-      "r": "Spelaren får inte bytas.",
-      "e": "När en spelare väl har utsetts att genomföra tekningen får spelaren inte bytas.",
-      "s": "Regel 502.5",
-      "t": "Detta är ett uttryckligt tillägg i 2026 års regelbok."
-    },
-    {
-      "id": 4,
-      "c": "Tekning",
-      "n": false,
-      "q": "Får en tekning gå direkt i mål?",
-      "a": [
-        "Ja",
-        "Nej",
-        "Endast i förlängning",
-        "Endast om målvakten rör bollen"
-      ],
-      "x": 0,
-      "r": "Ja, direkt mål är tillåtet.",
-      "e": "Regelboken anger uttryckligen att en tekning får gå direkt i mål.",
-      "s": "Regel 502.6",
-      "t": "Direktmål är tillåtet vid tekning, inslag och frislag."
-    },
-    {
-      "id": 7,
-      "c": "Tekning",
-      "n": false,
-      "q": "Två motståndare begår samtidigt varsin frislagsbelagd förseelse och riktningen kan inte avgöras. Vad döms?",
-      "a": [
-        "Tekning",
-        "Dubbla frislag",
-        "Frislag till laget med bollen",
-        "Utvisning på båda"
-      ],
-      "x": 0,
-      "r": "Tekning.",
-      "e": "När spelare från båda lagen samtidigt begår frislagsbelagda förseelser och riktning saknas blir det tekning.",
-      "s": "Regel 503.9",
-      "t": "Tekning används när inget lag kan ges en entydig fördel."
+      "t": "En domarträff i sig räcker inte – spelet ska märkbart påverkas.",
+      "difficulty": "easy"
     },
     {
       "id": 8,
@@ -410,7 +413,8 @@
       "r": "1,5 meter från sargen.",
       "e": "Vid takträff placeras inslaget 1,5 meter från sargen på samma avstånd från mittlinjen.",
       "s": "Regel 504.2",
-      "t": "Takträff är alltid inslag, inte tekning."
+      "t": "Takträff är alltid inslag, inte tekning.",
+      "difficulty": "easy"
     },
     {
       "id": 11,
@@ -427,7 +431,316 @@
       "r": "Ja.",
       "e": "Ett korrekt utfört inslag får gå direkt i mål.",
       "s": "Regel 504.6",
-      "t": "Direktmål är tillåtet."
+      "t": "Direktmål är tillåtet.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 20,
+      "c": "Frislagsförseelser",
+      "n": false,
+      "q": "Två spelare är i kamp om bollen. Den ena tränger undan den andra på annat sätt än skuldra mot skuldra. Domslut?",
+      "a": [
+        "Frislag",
+        "Spela vidare",
+        "Tekning",
+        "Alltid större lagstraff"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "Otillåten trängning i kamp om bollen leder till frislag.",
+      "s": "Regel 507.6",
+      "t": "Korrekt trängning förutsätter skuldra mot skuldra.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 25,
+      "c": "Målvakt",
+      "n": false,
+      "q": "Målvakten håller bollen under kontroll i fyra sekunder. Domslut?",
+      "a": [
+        "Frislag",
+        "Mindre lagstraff",
+        "Tekning",
+        "Spela vidare"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "Målvakten får kontrollera bollen i högst tre sekunder.",
+      "s": "Regel 507.16",
+      "t": "Att lägga ner och ta upp bollen bryter inte kontrolltiden.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 42,
+      "c": "Byteszonen",
+      "n": true,
+      "q": "Får spelarna i byteszonen normalt stå upp under pågående spel?",
+      "a": [
+        "Nej, de ska sitta förutom vid byte eller uppenbart nödvändiga skäl",
+        "Ja, alla får stå",
+        "Endast lagkaptenen får stå",
+        "Ja, om de är tysta"
+      ],
+      "x": 0,
+      "r": "Nej, huvudregeln är sittande.",
+      "e": "Spelare ska sitta på avbytarbänken utom vid byte eller exempelvis ny klubba, toalettbesök eller skadevård.",
+      "s": "Regel 301.1",
+      "t": "Laget bör om möjligt uppmärksammas innan åtgärd.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 53,
+      "c": "Utrustning",
+      "n": true,
+      "q": "En spelare har synligt blod på matchstället. Vad krävs innan fortsatt spel?",
+      "a": [
+        "Blodet ska tvättas bort eller utrustningen bytas",
+        "Det räcker att täcka fläcken",
+        "Ingen åtgärd om spelaren mår bra",
+        "Endast domaren behöver informeras"
+      ],
+      "x": 0,
+      "r": "Tvätta bort eller byt utrustningen.",
+      "e": "Synligt blod ska avlägsnas eller den berörda utrustningen bytas.",
+      "s": "Regel 401.1",
+      "t": "Detta ingår i 2026 års förtydliganden.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 56,
+      "c": "Utrustning",
+      "n": true,
+      "q": "Målvakten använder silikon eller annat friktionshämmande medel på utrustningen. Tillåtet?",
+      "a": [
+        "Nej",
+        "Ja",
+        "Ja, på handskarna",
+        "Ja, om båda lagen gör det"
+      ],
+      "x": 0,
+      "r": "Nej.",
+      "e": "Alla former av klister eller friktionshämmande medel är förbjudna.",
+      "s": "Regel 403.3",
+      "t": "Inga föremål får heller förvaras på eller i målburen.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 66,
+      "c": "Byteszonen",
+      "n": true,
+      "q": "Var slutar byteszonerna enligt 2026 års regelbok?",
+      "a": [
+        "Vid den förlängda mållinjen",
+        "Vid mittlinjen",
+        "Tre meter före mållinjen",
+        "Vid tekningspunkten"
+      ],
+      "x": 0,
+      "r": "Vid den förlängda mållinjen.",
+      "e": "Byteszonerna har förlängts och slutar vid den förlängda mållinjen.",
+      "s": "Regel 104.1",
+      "t": "Detta påverkar både spelarbyten och zonens praktiska gränser.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 2,
+      "c": "Tekning",
+      "n": true,
+      "q": "En spelare har utsetts att genomföra tekningen. Får laget därefter byta ut just den spelaren före tekningen?",
+      "a": [
+        "Nej",
+        "Ja, alltid",
+        "Ja, men bara hemmalaget",
+        "Ja, efter domarens andra signal"
+      ],
+      "x": 0,
+      "r": "Spelaren får inte bytas.",
+      "e": "När en spelare väl har utsetts att genomföra tekningen får spelaren inte bytas.",
+      "s": "Regel 502.5",
+      "t": "Detta är ett uttryckligt tillägg i 2026 års regelbok.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 14,
+      "c": "Inslag och frislag",
+      "n": false,
+      "q": "Hur nära målvaktsområdet får ett frislag som närmast placeras?",
+      "a": [
+        "3,5 meter",
+        "3 meter",
+        "1,5 meter",
+        "5 meter"
+      ],
+      "x": 0,
+      "r": "3,5 meter från målvaktsområdet.",
+      "e": "Frislag får inte placeras närmare målvaktsområdet än 3,5 meter.",
+      "s": "Regel 506.2",
+      "t": "Det ger 0,5 meter till muren och därefter 3 meter till bollen.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 19,
+      "c": "Frislagsförseelser",
+      "n": false,
+      "q": "En spelare stoppar bollen med låret över knähöjd utan att det är farligt. Domslut?",
+      "a": [
+        "Spela vidare",
+        "Frislag",
+        "Mindre lagstraff",
+        "Tekning"
+      ],
+      "x": 0,
+      "r": "Spela vidare.",
+      "e": "Att stoppa bollen med låret räknas inte som spel över knähöjd, så länge det inte bedöms farligt.",
+      "s": "Regel 507.4",
+      "t": "Lår är inte automatiskt hög boll.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 23,
+      "c": "Målvakt",
+      "n": false,
+      "q": "En motståndare står passivt närmare än 3 meter från målvakten och hindrar utkastet. Domslut?",
+      "a": [
+        "Frislag",
+        "Mindre lagstraff direkt",
+        "Tekning",
+        "Spela vidare"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "Passivt hindrande av målvaktens utkast inom målområdet eller närmare än tre meter leder till frislag.",
+      "s": "Regel 507.10",
+      "t": "Passivt betyder att spelaren underlåter att flytta sig eller inta avstånd.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 31,
+      "c": "Straffslag",
+      "n": true,
+      "q": "Straffskytten startar straffslaget med foten. Vad händer?",
+      "a": [
+        "Straffslaget startas om",
+        "Straffslaget underkänns och tekning döms",
+        "Frislag till försvarande lag",
+        "Mindre lagstraff"
+      ],
+      "x": 0,
+      "r": "Straffslaget startas om.",
+      "e": "Straffslaget ska startas med klubban. Start med foten medför omstart.",
+      "s": "Regel 508.2",
+      "t": "Omstart är den uttryckliga följden.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 34,
+      "c": "Straffslag",
+      "n": false,
+      "q": "Straffbollen träffar ribban, därefter målvakten och går sedan in framifrån utan att passera den förlängda mållinjen. Domslut?",
+      "a": [
+        "Mål",
+        "Inte mål",
+        "Nytt straffslag",
+        "Tekning utan mål"
+      ],
+      "x": 0,
+      "r": "Målet godkänns.",
+      "e": "Bollen får gå via målram och målvakt in i mål, så länge den inte först passerat den förlängda mållinjen.",
+      "s": "Regel 508.4",
+      "t": "Straffslaget är över när bollen passerar den förlängda mållinjen.",
+      "difficulty": "hard"
+    },
+    {
+      "id": 41,
+      "c": "Byteszonen",
+      "n": true,
+      "q": "En avbytare står med foten på sargen utan att spelet påverkas. Hur bedöms detta?",
+      "a": [
+        "För många spelare – mindre lagstraff",
+        "Endast muntlig tillsägelse utan möjlighet till straff",
+        "Frislag",
+        "Ingen åtgärd"
+      ],
+      "x": 0,
+      "r": "Mindre lagstraff för för många spelare.",
+      "e": "Att passera sargens vertikalplan med kropp eller utrustning räknas som för många spelare oavsett spelpåverkan.",
+      "s": "Regel 605.16",
+      "t": "Endast en spelare ska utvisas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 50,
+      "c": "Avvaktande utvisning",
+      "n": true,
+      "q": "Avvaktande utvisning verkställs när felande lag kontrollerar bollen. Hur återupptas spelet enligt 2026 års regel?",
+      "a": [
+        "Inslag till icke felande lag på närmaste tekningspunkt",
+        "Frislag där kontrollen togs",
+        "Tekning",
+        "Inslag där förseelsen begicks"
+      ],
+      "x": 0,
+      "r": "Inslag på närmaste tekningspunkt.",
+      "e": "Vid kontrollerad boll eller avbrott som leder till inslag blir återupptagandet inslag på närmaste tekningspunkt i förhållande till bollens läge.",
+      "s": "Regel 602.2 och 505.2",
+      "t": "Detta är en central förändring 2026.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 59,
+      "c": "Mål",
+      "n": true,
+      "q": "Försvarande lag har tagit ut målvakten. En försvarare begår en förseelse som leder till straffslag. Vad döms?",
+      "a": [
+        "Mål till icke felande lag",
+        "Straffslag mot tom bur",
+        "Frislag",
+        "Mindre lagstraff utan mål"
+      ],
+      "x": 0,
+      "r": "Mål tilldöms.",
+      "e": "När målvakten är ersatt av utespelare tilldöms mål i stället för straffslag.",
+      "s": "Regel 701.3",
+      "t": "Målet krediteras den spelare i icke felande lag som senast rörde bollen.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 48,
+      "c": "Utvisningar",
+      "n": true,
+      "q": "I vilken ordning matchas sammanfallande större och mindre lagstraff?",
+      "a": [
+        "Större lagstraff matchas före mindre",
+        "Mindre matchas före större",
+        "Alltid i tröjnummerordning",
+        "Domarna lottar"
+      ],
+      "x": 0,
+      "r": "Större före mindre.",
+      "e": "Utvisningarna matchas i verkställighetsordning, men större lagstraff prioriteras före mindre.",
+      "s": "Regel 603.9",
+      "t": "Matcha så långt som möjligt.",
+      "difficulty": "hard"
+    }
+  ],
+  [
+    {
+      "id": 7,
+      "c": "Tekning",
+      "n": false,
+      "q": "Två motståndare begår samtidigt varsin frislagsbelagd förseelse och riktningen kan inte avgöras. Vad döms?",
+      "a": [
+        "Tekning",
+        "Dubbla frislag",
+        "Frislag till laget med bollen",
+        "Utvisning på båda"
+      ],
+      "x": 0,
+      "r": "Tekning.",
+      "e": "När spelare från båda lagen samtidigt begår frislagsbelagda förseelser och riktning saknas blir det tekning.",
+      "s": "Regel 503.9",
+      "t": "Tekning används när inget lag kan ges en entydig fördel.",
+      "difficulty": "easy"
     },
     {
       "id": 13,
@@ -444,24 +757,8 @@
       "r": "Tillämpa fördelsregeln.",
       "e": "Fördelen ska i största möjliga omfattning användas när fortsatt spel ger större fördel än frislag.",
       "s": "Regel 506.1",
-      "t": "Fördelen tillhör laget – men domarna bedömer om den verkligen är större."
-    },
-    {
-      "id": 16,
-      "c": "Inslag och frislag",
-      "n": true,
-      "q": "Ett inslag utförs från fel ställe på stillaliggande boll utan att någon betydande fördel vinns. Vad gör domarna?",
-      "a": [
-        "Inslaget görs om",
-        "Frislag till motståndarna",
-        "Mindre lagstraff",
-        "Tekning"
-      ],
-      "x": 0,
-      "r": "Inslaget görs om.",
-      "e": "Inslag eller frislag från fel ställe eller på rullande boll görs om, om det inte är uppenbart fel för att vinna betydande fördel.",
-      "s": "Regel 507.15",
-      "t": "Skilj en vanlig korrigering från ett avsiktligt betydande fördelsförsök."
+      "t": "Fördelen tillhör laget – men domarna bedömer om den verkligen är större.",
+      "difficulty": "easy"
     },
     {
       "id": 21,
@@ -478,41 +775,314 @@
       "r": "Nej.",
       "e": "En utespelare befinner sig i målvaktsområdet först när någon kroppsdel rör golvet där. Klubban ensam räcker inte.",
       "s": "Regel 507.8",
-      "t": "Linjerna tillhör målvaktsområdet."
+      "t": "Linjerna tillhör målvaktsområdet.",
+      "difficulty": "easy"
     },
     {
-      "id": 26,
+      "id": 27,
       "c": "Målvakt",
       "n": false,
-      "q": "En avsiktlig passning från en medspelare tas med händerna av målvakten i målområdet. Domslut?",
+      "q": "Målvakten lämnar helt målområdet, tar emot en avsiktlig passning och spelar bollen som utespelare. Domslut?",
       "a": [
+        "Spela vidare",
         "Frislag",
-        "Straffslag alltid",
-        "Tekning",
-        "Spela vidare"
+        "Mindre lagstraff",
+        "Straffslag"
       ],
       "x": 0,
-      "r": "Frislag.",
-      "e": "Målvakten får inte med händer eller armar ta emot en avsiktlig passning från en medspelare.",
+      "r": "Spela vidare.",
+      "e": "Helt utanför målområdet bedöms målvakten som utespelare och får ta emot passningen.",
       "s": "Regel 507.17",
-      "t": "En passning till målvakten betraktas aldrig som en målsituation och leder därför inte till straffslag."
+      "t": "Ingen del av kroppen får röra golvet i målområdet.",
+      "difficulty": "easy"
     },
     {
-      "id": 60,
-      "c": "Mål",
+      "id": 44,
+      "c": "Byteszonen",
       "n": true,
-      "q": "Ett korrekt mål görs när slutsignalen ljuder och endast försumbar tid återstår. Måste målet bekräftas med tekning?",
+      "q": "En ledare står på en stol för att coacha. Vad gäller?",
+      "a": [
+        "Det är inte tillåtet",
+        "Det är tillåtet om stolen står bakom bänken",
+        "Det är alltid tillåtet för huvudtränaren",
+        "Det är tillåtet efter timeout"
+      ],
+      "x": 0,
+      "r": "Inte tillåtet.",
+      "e": "Ledare får inte stå i upphöjd position, exempelvis på stol eller bänk.",
+      "s": "Regel 305.1 och 605.21",
+      "t": "Ledaren bör om möjligt uppmärksammas innan åtgärd.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 54,
+      "c": "Utrustning",
+      "n": true,
+      "q": "Får spelare i samma lag använda olika modeller av strumpor?",
+      "a": [
+        "Ja, om färgen är densamma",
+        "Nej, de måste vara identiska",
+        "Ja, färgen får också skilja",
+        "Endast målvakten får avvika"
+      ],
+      "x": 0,
+      "r": "Ja, samma färg krävs.",
+      "e": "Spelare får använda olika strumpor men färgen ska vara samma.",
+      "s": "Regel 404.1",
+      "t": "Modell kan skilja – färg får inte göra det.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 57,
+      "c": "Utrustning",
+      "n": true,
+      "q": "Målvakten använder dubbla skydd som gör utrustningen större än kroppens form. Tillåtet?",
       "a": [
         "Nej",
-        "Ja, alltid",
-        "Bara i slutspel",
-        "Bara om hemmalaget gjorde målet"
+        "Ja, om skydden är IFF-märkta",
+        "Ja, i seniorserier",
+        "Endast efter motståndarnas godkännande"
       ],
       "x": 0,
       "r": "Nej.",
-      "e": "När endast försumbar tid återstår behöver ett korrekt mål i samband med slutsignal inte bekräftas med tekning.",
-      "s": "Regel 502.1 och 701.1",
-      "t": "Domarna måste ändå säkerställa att målet gjordes korrekt."
+      "e": "Målvaktsutrustningen ska följa kroppens form och får inte täcka mer än kroppen.",
+      "s": "Regel 403.3",
+      "t": "Överdimensionerade kläder och förändrad axellinje omfattas också.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 61,
+      "c": "Straffslagsavgörande",
+      "n": true,
+      "q": "Måste lagen lämna in namnen på straffskyttarna före ett straffslagsavgörande?",
+      "a": [
+        "Nej",
+        "Ja, fem namn måste lämnas",
+        "Ja, hela ordningen måste lämnas",
+        "Endast bortalaget"
+      ],
+      "x": 0,
+      "r": "Nej.",
+      "e": "Fem olika utespelare slår de inledande straffarna, men spelarna behöver inte noteras i förväg.",
+      "s": "Regel 204.1",
+      "t": "I de extra straffarna får samma spelare slå flera gånger.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 64,
+      "c": "Matchstraff",
+      "n": true,
+      "q": "En förseelse som leder till matchstraff begås efter slutsignal medan parterna fortfarande är på spelplanen. Vad gör domarna?",
+      "a": [
+        "Visar rött kort och noterar matchstraff",
+        "Kan inte utdöma straff efter slutsignal",
+        "Ger endast muntlig rapport",
+        "Dömer 10 minuter"
+      ],
+      "x": 0,
+      "r": "Rött kort och matchstraff.",
+      "e": "Matchstraff kan utdömas efter matchslut så länge domare, spelare eller ledare fortfarande befinner sig på spelplanen.",
+      "s": "Regel 608.3",
+      "t": "Straffet medför avstängning från nästa match i samma tävling och kan ge ytterligare bestraffning.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 69,
+      "c": "Matchstraff",
+      "n": true,
+      "q": "Grovt osportsligt uppträdande kan enligt 2026 års regelbok leda till vad?",
+      "a": [
+        "Grovt matchstraff",
+        "Mindre lagstraff",
+        "Frislag",
+        "Endast 10 minuter"
+      ],
+      "x": 0,
+      "r": "Grovt matchstraff.",
+      "e": "Formuleringen är mer generell än tidigare och termen missfirmelse har tagits bort.",
+      "s": "Regel 616.3",
+      "t": "Dokumentera alltid matchstraffets faktiska händelseförlopp.",
+      "difficulty": "easy"
+    },
+    {
+      "id": 6,
+      "c": "Tekning",
+      "n": false,
+      "q": "Ett straffslag utförs felaktigt och resulterar inte i mål. Hur återupptas spelet?",
+      "a": [
+        "Tekning",
+        "Frislag till försvarande lag",
+        "Inslag",
+        "Nytt straffslag automatiskt"
+      ],
+      "x": 0,
+      "r": "Tekning.",
+      "e": "När ett straffslag inte ger mål, även när det utförts felaktigt, återupptas spelet med tekning.",
+      "s": "Regel 503.8",
+      "t": "Kontrollera alltid om en annan förseelse under straffslaget ändrar följden.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 12,
+      "c": "Inslag och frislag",
+      "n": true,
+      "q": "Ett lag väljer av fair play att inte delta i en tekning. Hur återupptas spelet?",
+      "a": [
+        "Inslag",
+        "Tekning ändå",
+        "Frislag",
+        "Spelet avbryts permanent"
+      ],
+      "x": 0,
+      "r": "Inslag.",
+      "e": "2026 års regelbok anger att ett lag som ger bort tekningen genom fair play ger motståndarna inslag.",
+      "s": "Regel 505.3",
+      "t": "Detta är en av nyheterna i 2026 års genomgång.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 15,
+      "c": "Inslag och frislag",
+      "n": true,
+      "q": "Anfallande lag försvårar för försvarande lag att ställa upp mur direkt utanför målvaktsområdet. Domslut?",
+      "a": [
+        "Frislag till försvarande lag",
+        "Utvisning automatiskt",
+        "Tekning",
+        "Ingen åtgärd"
+      ],
+      "x": 0,
+      "r": "Frislag till försvarande lag.",
+      "e": "Anfallarna får inte förhindra eller försvåra försvarsmuren vid frislag inom 3,5 meter.",
+      "s": "Regel 506.2 och 507.7",
+      "t": "Anfallarna behöver däremot inte vänta på att muren blir klar.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 16,
+      "c": "Inslag och frislag",
+      "n": true,
+      "q": "Ett inslag utförs från fel ställe på stillaliggande boll utan att någon betydande fördel vinns. Vad gör domarna?",
+      "a": [
+        "Inslaget görs om",
+        "Frislag till motståndarna",
+        "Mindre lagstraff",
+        "Tekning"
+      ],
+      "x": 0,
+      "r": "Inslaget görs om.",
+      "e": "Inslag eller frislag från fel ställe eller på rullande boll görs om, om det inte är uppenbart fel för att vinna betydande fördel.",
+      "s": "Regel 507.15",
+      "t": "Skilj en vanlig korrigering från ett avsiktligt betydande fördelsförsök.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 22,
+      "c": "Målvaktsområdet",
+      "n": true,
+      "q": "En utespelares knä rör linjen till målvaktsområdet. Bedömning?",
+      "a": [
+        "Spelaren befinner sig i målvaktsområdet",
+        "Spelaren är utanför området",
+        "Endast målvakten avgör",
+        "Spela vidare om bollen är långt bort"
+      ],
+      "x": 0,
+      "r": "Spelaren är i målvaktsområdet.",
+      "e": "Linjerna tillhör området och en kroppsdel som rör golvet där innebär beträdande.",
+      "s": "Regel 507.8",
+      "t": "Klubban är undantaget – kroppskontakt med golvet är avgörande.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 29,
+      "c": "Liggande spel",
+      "n": true,
+      "q": "En spelare försöker spela bollen med båda knäna i golvet utan att vinna betydande fördel. Domslut?",
+      "a": [
+        "Frislag",
+        "Mindre lagstraff",
+        "Spela vidare",
+        "Tekning"
+      ],
+      "x": 0,
+      "r": "Frislag.",
+      "e": "Båda knäna eller icke-klubbförande hand i golvet vid kontroll eller försök att spela bollen leder till frislag.",
+      "s": "Regel 507.22",
+      "t": "Betydande fördel kan höja förseelsen till mindre lagstraff enligt 605.13.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 39,
+      "c": "Utvisningar",
+      "n": true,
+      "q": "En spelare håller fast en motståndare utan chans att nå bollen och vinner betydande fördel. Påföljd?",
+      "a": [
+        "Mindre lagstraff",
+        "Frislag endast",
+        "Större lagstraff",
+        "Tekning"
+      ],
+      "x": 0,
+      "r": "Mindre lagstraff.",
+      "e": "Fasthållning utan chans att nå bollen eller för betydande fördel ligger på utvisningsnivå.",
+      "s": "Regel 605.2",
+      "t": "Jämför med enklare fasthållning enligt 507.2.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 62,
+      "c": "Straffslagsavgörande",
+      "n": true,
+      "q": "Efter fem straffar vardera är matchen fortfarande oavgjord. Får samma utespelare slå flera av de extra straffarna?",
+      "a": [
+        "Ja",
+        "Nej",
+        "Endast lagkaptenen",
+        "Bara om motståndarna godkänner"
+      ],
+      "x": 0,
+      "r": "Ja.",
+      "e": "De extra straffarna får slås av vilken utespelare som helst och samma spelare får slå flera.",
+      "s": "Regel 204.1",
+      "t": "Lagen slår vartannat straffslag tills avgörande.",
+      "difficulty": "hard"
+    },
+    {
+      "id": 67,
+      "c": "Timeout",
+      "n": true,
+      "q": "Ett lag begär timeout men vill återta den efter ett straffslag. Är det tillåtet?",
+      "a": [
+        "Ja",
+        "Nej",
+        "Bara i tredje perioden",
+        "Bara om straffslaget gav mål"
+      ],
+      "x": 0,
+      "r": "Ja.",
+      "e": "Timeout kan enligt 2026 års regelverk återtas efter straffslag.",
+      "s": "Regel 202.1",
+      "t": "Notera den nya möjligheten i matchadministrationen.",
+      "difficulty": "medium"
+    },
+    {
+      "id": 49,
+      "c": "Utvisningar",
+      "n": true,
+      "q": "Ett lag har flera pågående lagstraff och ett mål ska avbryta ett straff. Vilket avbryts först?",
+      "a": [
+        "Det med kortast återstående tid",
+        "Det som började först oavsett tid",
+        "Det större lagstraffet",
+        "Lagkaptenen väljer"
+      ],
+      "x": 0,
+      "r": "Kortast återstående tid först.",
+      "e": "Flera lagstraff avbryts i ordning efter återstående utvisningstid, med kortast först.",
+      "s": "Regel 603.7",
+      "t": "Ett större lagstraff räknas som en utvisning även om bara ett straff kan avbrytas.",
+      "difficulty": "hard"
     }
   ]
 ]

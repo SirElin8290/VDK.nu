@@ -1,15 +1,110 @@
-import {swishPayment,mountSwishPayments} from '/swish-payment.js';
-const root=document.querySelector('#cup'),base=window.VDK_CONFIG?.apiBase||'',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let token='',person={},attempt,index=0,answers=[],dispose=()=>{};
-async function api(path,body){const r=await fetch(base+'/api'+path,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{'X-Cup-Token':token}:{})},body:body?JSON.stringify(body):undefined,credentials:'include'});const d=await r.json();if(!r.ok)throw Error(d.error||'Något gick fel. Försök igen.');return d;}
-function show(html){dispose();root.innerHTML=html;root.querySelector('h1,h2')?.setAttribute('tabindex','-1');root.querySelector('h1,h2')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
-function error(e){root.querySelector('[role=alert]').textContent=e.message;}
-async function introduction(){try{const info=await api('/cup-test');show(`<p class="eyebrow">Gratis regelutmaning · Dag ${info.day}</p><h1>Klarar du domarens beslut?</h1><p>Tio situationer. Fyra alternativ. Hur många dömer du rätt?</p>${!info.official?'<p class="notice">Övningsläge utanför cupdagarna. Genomförandet räknas inte i cupens deltagarstatistik.</p>':''}<section class="card"><h2>Testa dina regelkunskaper</h2><p>Nya frågor varje cupdag. Du får ditt resultat och facit efteråt. Det första genomförandet per mejladress och dag räknas i statistiken; du kan sedan öva fler gånger.</p><form id="register"><label>Förnamn och efternamn<input name="name" autocomplete="name" minlength="3" maxlength="120" required></label><label>Mejladress<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label class="check"><input type="checkbox" required name="consent"><span>Jag har läst informationen om hur mina uppgifter används nedan.</span></label><p class="error" role="alert"></p><button>Starta dagens tio frågor</button></form><details><summary>Varför frågar vi efter namn och mejl?</summary><p>VDK sparar namn, mejladress och testsvar för att administrera testet och deltagarstatistiken under Wolf Challenge Cup. Uppgifterna visas inte offentligt och används inte för reklamutskick. Registreringen skapar inget medlemskap och anmäler dig inte till någon dragning. VDK:s administratörer kan se deltagarlistan. Kontakta kontakt@vdk.nu om du vill få dina testuppgifter raderade. <a href="https://vdk.nu/#/integritet" target="_blank" rel="noopener">Läs VDK:s integritetsinformation</a>.</p></details><p class="muted">Testet är gratis. Du behöver inte köpa något eller bli medlem.</p></section>`);
-root.querySelector('form').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;const f=new FormData(e.target);person={name:f.get('name'),email:f.get('email')};try{const d=await api('/cup-test/register',{...person,consent:true});token=d.token;await start();}catch(e){error(e);button.disabled=false;}};
-}catch(e){show(`<h1>Testet kunde inte laddas</h1><p>${esc(e.message)}</p><button id="retry">Försök igen</button>`);root.querySelector('button').onclick=introduction;}}
-async function start(){attempt=await api('/cup-test/start',{});answers=[];index=0;question();}
-function question(){const q=attempt.questions[index];show(`<p class="eyebrow">Dag ${attempt.day} · ${attempt.official?'Dagens första genomförande':'Övningsförsök'}</p><h1>Domslut ${index+1} av 10</h1><progress value="${index}" max="10" aria-label="Besvarade frågor"></progress><section class="card"><form id="answer"><fieldset><legend>${esc(q.q)}</legend>${q.a.map((a,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" required ${answers[index]===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${esc(a)}</span></label>`).join('')}</fieldset><p role="alert" class="error"></p><div class="actions">${index?'<button type="button" class="outline" id="back">Tillbaka</button>':''}<button>${index===9?'Visa mitt resultat':'Nästa fråga →'}</button></div></form></section>`);root.querySelector('#back')?.addEventListener('click',()=>{const selected=root.querySelector('input:checked');if(selected)answers[index]=Number(selected.value);index--;question();});root.querySelector('form').onsubmit=async e=>{e.preventDefault();answers[index]=Number(new FormData(e.target).get('answer'));if(index<9){index++;question();return;}const button=e.target.querySelector('button:not([type=button])');button.disabled=true;try{const d=await api('/cup-test/submit',{id:attempt.id,answers});result(d);}catch(e){error(e);button.disabled=false;}};}
-function result(d){show(`<p class="eyebrow">Bra kämpat!</p><h1>Så många fick du rätt</h1><p class="score">${d.score}<span class="muted"> / 10</span></p><p>${d.official?'Ditt första resultat för dagen är sparat.':'Det här var ett övningsförsök.'} Antalet rätt påverkar ingen vinstchans.</p><section class="card membership"><p class="eyebrow">Stötta Värmlands domarkår</p><h2>Hjälp oss skapa en tryggare innebandy.</h2><p>VDK är en oberoende ideell intresseorganisation. Med ditt stöd kan vi arbeta för gemenskap, utveckling och trygghet för domarna – på och utanför planen.</p><p>Som stödmedlem får du även tillgång till stödmedlemmarnas digitala funktioner på vdk.nu. Är du domare kan du ansöka om aktivt medlemskap.</p><p><strong>100 kronor för säsongen 2026/27.</strong></p><button id="join">Bli medlem – fortsätt här</button><div id="membership-form"></div><p class="muted">Eventuella erbjudanden och dragningar under cupen presenteras på plats med separata villkor. Testet ger inte automatiskt deltagande.</p></section><details><summary>Visa facit och förklaringar</summary>${d.review.map((r,i)=>`<article class="review"><h3>${i+1}. ${esc(r.question)}</h3><p class="${r.answer===r.correct?'correct':'wrong'}">Ditt svar: ${esc(r.answer)}</p><p><strong>Rätt svar: ${esc(r.correct)}</strong></p><p>${esc(r.explanation)} <small>${esc(r.source)}</small></p></article>`).join('')}</details><p role="alert" class="error"></p><button class="outline" id="practice">Gör dagens test igen som övning</button>`);root.querySelector('#join').onclick=membership;root.querySelector('#practice').onclick=()=>start().catch(error);}
-function membership(){root.querySelector('#join').hidden=true;const area=root.querySelector('#membership-form');area.innerHTML=`<form><label>Medlemskap<select name="category"><option value="support">Stödmedlem – 100 kr</option><option value="active">Aktiv domare (för dig som dömer) – 100 kr</option></select></label><label>Förnamn och efternamn<input name="name" value="${esc(person.name)}" required minlength="3" maxlength="120" autocomplete="name"></label><label>Mejladress<input name="email" value="${esc(person.email)}" type="email" required maxlength="254" autocomplete="email"></label><label class="check"><input type="checkbox" required><span>Jag ansöker om medlemskap och har läst <a href="https://vdk.nu/#/stadgar" target="_blank" rel="noopener">stadgarna</a> och <a href="https://vdk.nu/#/integritet" target="_blank" rel="noopener">integritetsinformationen</a>. Är jag under 18 år har jag vårdnadshavares godkännande.</span></label><p role="alert" class="error"></p><button>Registrera medlemskap och fortsätt till Swish</button></form>`;area.querySelector('form').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button'),err=e.target.querySelector('[role=alert]');button.disabled=true;try{const settings=await api('/settings');const f=Object.fromEntries(new FormData(e.target));const d=await api('/applications',{...f,season:settings.season,consent:true});area.innerHTML=`<h3>Din medlemsansökan är mottagen!</h3><p>Betala med Swish nedan. VDK kontrollerar betalningen manuellt. ${d.activationEmailSent?'Du får ett mejl för att välja lösenord. Kontrollera även skräpposten.':'Har du redan ett konto använder du ditt befintliga lösenord. Saknar du aktiveringsmejl kontaktar du kontakt@vdk.nu.'}</p>${swishPayment(d.category,{fee:d.fee,reference:d.paymentReference,season:d.season,swishNumber:d.swishNumber})}<p>Betalningen är inte bekräftad bara för att Swish öppnas.</p><a class="button outline" href="https://vdk.nu">Till VDK:s startsida</a>`;dispose=mountSwishPayments(area);}catch(e){err.textContent=e.message;button.disabled=false;}};area.querySelector('select').focus();}
-async function admin(){try{const d=await api('/cup-test/admin');show(`<h1>Testdeltagare</h1><p>Privat administratörsvy. Mejladresserna är självrapporterade. Medlemsbetalning och dragning måste kontrolleras separat.</p>${d.participants.map(p=>`<article class="admin-row"><strong>${esc(p.name)}</strong><br>${esc(p.email)}<br>Första dagsresultat: ${esc(p.results)}<br>Medlemskap: ${esc(p.membership_status||'saknas')} · Betalt: ${p.paid?'ja':'nej'}</article>`).join('')}`);}catch(e){show(`<h1>Administratörsvy</h1><p>${esc(e.message)}</p><a href="/#/logga-in">Logga in som administratör</a>`);}}
-if(location.hash==='#admin')admin();else introduction();
+const root=document.querySelector('#cup');
+const base=window.VDK_CONFIG?.apiBase||'';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key='vdk-cup-2027';
+let token=sessionStorage.getItem(key)||'', attempt, answers=[], index=0, lastResult;
+async function api(path='',body){
+ const response=await fetch(base+'/api/cup-test'+path,{
+  method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{'X-Cup-Token':token}:{})},
+  body:body?JSON.stringify(body):undefined,cache:'no-store'
+ });
+ const data=await response.json();
+ if(!response.ok)throw Object.assign(Error(data.error||'Något gick fel.'),{status:response.status});
+ return data;
+}
+function show(html){
+ root.innerHTML=html+'<p class="error" role="alert"></p>';
+ const heading=root.querySelector('h1,h2');heading?.setAttribute('tabindex','-1');heading?.focus();
+ window.scrollTo(0,0);
+}
+function report(error){root.querySelector('[role=alert]').textContent=error.message;}
+function click(id,fn){
+ root.querySelector('#'+id).onclick=async e=>{
+  const button=e.currentTarget;button.disabled=true;
+  try{await fn();}catch(error){report(error);}finally{button.disabled=false;}
+ };
+}
+function submit(fn){
+ root.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();const button=e.submitter;button.disabled=true;
+  try{await fn(new FormData(e.target));}catch(error){report(error);}finally{button.disabled=false;}
+ };
+}
+async function intro(){
+ const info=await api();
+ show(`<p class="eyebrow">Gratis regelutmaning · 2–4 januari</p><h1>Klarar du domarens beslut?</h1>
+ <p>20 frågor. 18 rätt för godkänt i quizet. Nya frågor varje cupdag.</p>
+ ${!info.official?`<p class="notice">${info.closed?'Cupquizet är avslutat.':'Cupquizet öppnar den 2 januari.'}</p>`:''}
+ ${info.official?`<section class="card"><h2>Starta cupquizet</h2><form>
+ <label>Förnamn<input name="name" autocomplete="given-name" maxlength="40" required></label>
+ <label>Mobilnummer<input name="phone" type="tel" autocomplete="tel" placeholder="070 123 45 67" required></label>
+ <p>På resultattavlan visas ditt förnamn, mobilnumrets fyra sista siffror och antal rätt. Värmlands Domarkollektiv använder mobilnumret för att varje nummer bara ska kunna registreras en gång. Ditt första inskickade försök räknas. Du kan spela igen med samma profil.</p>
+ <p>Resultattavlan stängs och deltagaruppgifterna för quizet raderas den 5 januari 2027 kl. 00.00 svensk tid. Inget SMS skickas. <a href="/#/integritet">Integritetsinformation</a> · <a href="mailto:kontakt@vdk.nu">kontakt@vdk.nu</a></p>
+ <label class="check"><input name="consent" type="checkbox" required> Jag har läst informationen.</label>
+ <button>Starta quizet</button></form></section>`:''}`);
+ if(!info.official)return;
+ submit(async f=>{
+  const registration={name:f.get('name'),phone:f.get('phone'),consent:f.has('consent')};
+  token=(await api('/register',registration)).token;
+  sessionStorage.setItem(key,token);
+  await start();
+ });
+}
+async function start(){
+ attempt=await api('/start',{});
+ const draft=JSON.parse(sessionStorage.getItem(key+'-answers')||'null');
+ answers=draft?.id===attempt.id?draft.answers:[];
+ index=Math.min(answers.length,attempt.questions.length-1);
+ question();
+}
+function question(){
+ const q=attempt.questions[index],total=attempt.questions.length;
+ show(`<p class="eyebrow">Dag ${attempt.day} · ${attempt.official?'Tävlingsförsök':'Omspel'}</p><h1>Fråga ${index+1} av ${total}</h1>
+ <progress value="${index}" max="${total}" aria-label="Besvarade frågor"></progress><form class="card"><fieldset><legend>${esc(q.q)}</legend>
+ ${q.a.map((label,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" required ${answers[index]===i?'checked':''}><span>${esc(label)}</span></label>`).join('')}
+ </fieldset><div class="actions">${index?'<button type="button" class="outline" id="back">Tillbaka</button>':''}<button>${index===total-1?'Skicka svar':'Nästa fråga'}</button></div></form>`);
+ function save(value){answers[index]=Number(value);sessionStorage.setItem(key+'-answers',JSON.stringify({id:attempt.id,answers}));}
+ if(index)click('back',()=>{const selected=root.querySelector('input:checked');if(selected)save(selected.value);index--;question();});
+ submit(async f=>{
+  save(f.get('answer'));
+  if(index<total-1){index++;question();return;}
+  lastResult=await api('/submit',{id:attempt.id,answers});sessionStorage.removeItem(key+'-answers');result(lastResult);
+ });
+}
+function scoreMessage(score){
+ if(score===20)return 'Full pott! Den här matchen dömde du som ett proffs.';
+ if(score>=18)return 'Snyggt dömt! Du klarade gränsen på 18 rätt.';
+ if(score===17)return 'Så nära! Bara ett rätt till godkänt. Du är med i matchen!';
+ if(score>=14)return 'Stark match! Med lite regelträning är godkänt inom räckhåll.';
+ if(score>=10)return 'Bra spelat! Du är på väg mot toppdomarformen. Ta en träningsrunda till!';
+ if(score>=5)return 'Bra kämpat! Reglerna sitter bättre för varje match. Prova gärna igen!';
+ return 'Matchen har bara börjat! Kul att du testade. Nästa runda har du redan matchvana.';
+}
+function result(d){
+ show(`<p class="eyebrow">Slutsignal · Ditt resultat</p>
+ <h1>${d.passed?'Godkänd i domarutmaningen!':'Bra jobbat!'}</h1>
+ <section class="card result-card" aria-label="Dina poäng">
+ <p class="score">${d.score} <span class="muted">/ ${d.total} rätt</span></p>
+ <p class="score-message">${scoreMessage(d.score)}</p>
+ <p class="muted">${d.official?'Ditt första resultat är sparat på tavlan.':'Det här var ett omspel. Ditt första resultat står kvar på tavlan.'}</p>
+ </section>
+ <section class="card membership"><h2>Träna regler med VDK</h2>
+ <p>Värmlands Domarkollektiv samlar innebandydomare och hjälper fler att utvecklas som domare.</p>
+ <p>Som stödmedlem får du tillgång till VDK:s regelgenerator på Mina sidor och kan träna regler när du vill och hur mycket du vill.</p>
+ <p><strong>Stödmedlem kostar 100 kr för säsongen 2026/27.</strong></p><a href="/#/medlemskap/stodmedlem">Så blir du stödmedlem</a></section>
+ <button class="primary-action" id="standings">Se resultattavlan</button>`);
+ click('standings',leaderboard);
+}
+async function leaderboard(){
+ const {standings}=await api('/leaderboard');
+ show(`<p class="eyebrow">Cupquizet</p><h1>Resultattavla</h1><section class="card"><p>Första inskickade försöket räknas. Lika poäng ger delad placering.</p>
+ ${standings.map(r=>`<p${r.isYou?' class="notice"':''}><strong>${r.rank}. ${esc(r.name)}${r.isYou?' (du)':''}</strong> · •••• ${esc(r.last_four)} · ${r.score}/20</p>`).join('')}</section>
+ <div class="actions"><button id="again">Spela igen</button><a class="button outline" href="/">Gå till VDK:s startsida</a></div>`);
+ click('again',start);
+}
+(async()=>{
+ try{
+  if(token){try{await start();return;}catch(error){if(![401,410].includes(error.status))throw error;sessionStorage.removeItem(key);token='';}}
+  await intro();
+ }catch(error){show('<h1>Cupquizet kunde inte laddas</h1>');report(error);}
+})();

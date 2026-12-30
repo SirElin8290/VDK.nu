@@ -26,8 +26,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public-build
-  deploy:
+  worker:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx --yes wrangler@4.127.1 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: curl --fail --retry 5 --retry-all-errors --silent --show-error https://vdk-members.soren-johansson-7.workers.dev/api/cup-test | jq -e '.total == 20 and .pass == 18'
+  deploy:
+    needs: worker
     runs-on: ubuntu-latest
     environment:
       name: github-pages
