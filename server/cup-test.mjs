@@ -36,7 +36,7 @@ function shuffledQuestions(day){
   return {q:q.q,a:choices.map(c=>c.label),x:choices.findIndex(c=>c.correct)};
  });
 }
-export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=Date.now()}){
+export async function cupTestAction({db,path,method,body,req,json,fail,rate,auth,now=Date.now()}){
  if(path!=='/api/cup-test'&&!path.startsWith('/api/cup-test/'))return false;
  const timing=cupDay(now);
  if(path==='/api/cup-test'&&method==='GET')return json(200,{...timing,total:20,pass:18});
@@ -59,6 +59,23 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
   });
   return json(201,{token});
  }
+ if(path==='/api/cup-test/admin/profiles'&&method==='GET'){
+  auth(req,'ADMIN');
+  return json(200,{profiles:db.prepare('SELECT id,name,last_four FROM cup_profiles ORDER BY name,id').all()});
+ }
+ if(path==='/api/cup-test/admin/remove-profile'&&method==='POST'){
+  auth(req,'ADMIN');
+  if(!Number.isSafeInteger(body.id))fail(400,'Välj en quizprofil.');
+  db.transaction(()=>{
+   const profile=db.prepare('SELECT id,name,last_four FROM cup_profiles WHERE id=?').get(body.id);
+   if(!profile||profile.name!==body.name||profile.last_four!==body.lastFour)fail(404,'Quizprofilen hittades inte. Ladda om listan.');
+   db.prepare('DELETE FROM cup_runs WHERE profile_id=? OR profile_id IN (SELECT -id FROM cup_practice_access WHERE profile_id=?)').run(profile.id,profile.id);
+   db.prepare('DELETE FROM cup_practice_access WHERE profile_id=?').run(profile.id);
+   db.prepare('DELETE FROM cup_access WHERE profile_id=?').run(profile.id);
+   db.prepare('DELETE FROM cup_profiles WHERE id=?').run(profile.id);
+  });
+  return json(200,{removed:true});
+ }
  const token=req.headers['x-cup-token'];
  const tokenHash=typeof token==='string'&&token.length===43?hash(token):null;
  const profile=tokenHash?db.prepare(`
@@ -67,16 +84,6 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
    SELECT -id,profile_id,1 FROM cup_practice_access WHERE token_hash=?
  `).get(tokenHash,tokenHash):null;
  if(!profile)fail(401,'Registrera ditt mobilnummer för att fortsätta.');
- if(path==='/api/cup-test/remove-profile'&&method==='POST'){
-  if(profile.practice)fail(403,'Öppna fliken där du registrerade dig första gången för att ta bort quizprofilen.');
-  db.transaction(()=>{
-   db.prepare('DELETE FROM cup_runs WHERE profile_id=? OR profile_id IN (SELECT -id FROM cup_practice_access WHERE profile_id=?)').run(profile.id,profile.id);
-   db.prepare('DELETE FROM cup_practice_access WHERE profile_id=?').run(profile.id);
-   db.prepare('DELETE FROM cup_access WHERE profile_id=?').run(profile.id);
-   db.prepare('DELETE FROM cup_profiles WHERE id=?').run(profile.id);
-  });
-  return json(200,{removed:true});
- }
  if(path==='/api/cup-test/start'&&method==='POST'){
   const result=db.transaction(()=>{
    db.prepare('DELETE FROM cup_runs WHERE profile_id=? AND completed_at IS NULL AND day<>?').run(profile.id,timing.day);
@@ -114,7 +121,7 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
    FROM cup_runs r JOIN cup_profiles p ON p.id=r.profile_id WHERE r.official=1
   ) SELECT name,last_four,score,rank,(profile_id=?) AS isYou FROM ranked
     WHERE rank<=100 OR profile_id=? ORDER BY rank,name,profile_id`).all(profile.standing_id,profile.standing_id);
-  return json(200,{standings,canRemoveProfile:!profile.practice});
+  return json(200,{standings});
  }
  fail(404,'Sidan hittades inte.');
 }

@@ -106,23 +106,28 @@ function membershipInfo(){
  click('standings',leaderboard);
 }
 async function leaderboard(){
- const {standings,canRemoveProfile}=await api('/leaderboard');
+ const {standings}=await api('/leaderboard');
  show(`<p class="eyebrow">Cupquizet</p><h1>Resultattavla</h1><section class="card"><p>Första inskickade försöket räknas. Lika poäng ger delad placering.</p>
  ${standings.map(r=>`<p${r.isYou?' class="notice"':''}><strong>${r.rank}. ${esc(r.name)}${r.isYou?' (du)':''}</strong> · •••• ${esc(r.last_four)} · ${r.score}/20</p>`).join('')}</section>
- <div class="actions"><button id="again">Spela igen</button><a class="button outline" href="/">Gå till VDK:s startsida</a></div>
- ${canRemoveProfile?'<p><button class="outline" id="remove-profile">Ta bort min quizprofil</button></p>':''}`);
+ <div class="actions"><button id="again">Spela igen</button><a class="button outline" href="/">Gå till VDK:s startsida</a></div>`);
  click('again',start);
- if(canRemoveProfile)click('remove-profile',async()=>{
-  if(!window.confirm('Ta bort din quizprofil och ditt resultat från resultattavlan?'))return;
-  await api('/remove-profile',{});
-  sessionStorage.removeItem(key);
-  sessionStorage.removeItem(key+'-answers');
-  token='';
-  await intro();
+}
+async function quizAdmin(message=''){
+ const {profiles}=await api('/admin/profiles');
+ show(`<h1>Administrera cupquizet</h1>
+ <p role="status">${esc(message)}</p>
+ <section class="card"><h2>Quizprofiler</h2>
+ ${profiles.length?profiles.map(p=>`<p><strong>${esc(p.name)}</strong> · •••• ${esc(p.last_four)} <button class="outline" id="remove-${p.id}">Ta bort ${esc(p.name)}</button></p>`).join(''):'<p>Inga quizprofiler kvar.</p>'}
+ </section>`);
+ for(const p of profiles)click('remove-'+p.id,async()=>{
+  if(!window.confirm(`Ta bort quizprofilen och resultatet för ${p.name}, nummer som slutar på ${p.last_four}?`))return;
+  await api('/admin/remove-profile',{id:p.id,name:p.name,lastFour:p.last_four});
+  await quizAdmin(`Quizprofilen för ${p.name} har tagits bort.`);
  });
 }
 (async()=>{
  try{
+  if(location.hash==='#quiz-admin'&&base===''){await quizAdmin();return;}
   if(token){try{await start();return;}catch(error){if(![401,410].includes(error.status))throw error;sessionStorage.removeItem(key);token='';}}
   await intro();
  }catch(error){show('<h1>Cupquizet kunde inte laddas</h1>');report(error);}

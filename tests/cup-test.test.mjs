@@ -44,7 +44,7 @@ test('one registration per number locks one result across days and replays remai
  const practice=await request('/register',{...entry,name:'johan',phone:'+46701114821'});
  assert.equal(practice.status,201);
  token=practice.data.token;
- assert.equal((await request('/remove-profile',{})).status,403);
+ assert.equal((await request('/admin/remove-profile',{})).status,401);
  assert.equal(db.prepare('SELECT count(*) AS n FROM cup_profiles').get().n,1);
  const replay=(await request('/start',{})).data;
  assert.equal(replay.official,false);
@@ -54,15 +54,12 @@ test('one registration per number locks one result across days and replays remai
  const second=await request('/register',{...entry,name:'Alfred',phone:'070 111 48 22'});
  assert.equal(second.status,201);
  token=firstToken;
- assert.equal((await request('/remove-profile',{})).status,200);
- assert.equal((await request('/start',{})).status,401);
- assert.equal(db.prepare('SELECT name FROM cup_profiles').get().name,'Alfred');
- assert.equal(db.prepare('SELECT count(*) AS n FROM cup_runs').get().n,0);
- assert.equal(db.prepare('SELECT count(*) AS n FROM cup_practice_access').get().n,0);
+ assert.equal((await request('/remove-profile',{})).status,404);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM cup_profiles').get().n,2);
  purgeCupTest(db,cupCloses-1);
- assert.equal(db.prepare('SELECT count(*) AS n FROM cup_profiles').get().n,1);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM cup_profiles').get().n,2);
  now=cupCloses;
  assert.equal((await request('/leaderboard')).status,410);
  purgeCupTest(db,now);
- for(const table of ['cup_profiles','cup_access','cup_runs'])assert.equal(db.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
+ for(const table of ['cup_profiles','cup_access','cup_runs','cup_practice_access'])assert.equal(db.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
 });
