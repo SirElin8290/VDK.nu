@@ -38,7 +38,7 @@ async function intro(){
  ${info.official?`<section class="card"><h2>Starta cupquizet</h2><form>
  <label>Förnamn<input name="name" autocomplete="given-name" maxlength="40" required></label>
  <label>Mobilnummer<input name="phone" type="tel" autocomplete="tel" placeholder="070 123 45 67" required></label>
- <p>På resultattavlan visas ditt förnamn, mobilnumrets fyra sista siffror och antal rätt. Värmlands Domarkollektiv använder mobilnumret för att varje nummer bara ska kunna registreras en gång. Ditt första inskickade försök räknas. Du kan spela igen med samma profil.</p>
+ <p>På resultattavlan visas ditt förnamn, mobilnumrets fyra sista siffror och antal rätt. Värmlands Domarkollektiv använder mobilnumret för att varje nummer bara ska kunna registreras en gång. Ditt första inskickade försök räknas. Vill du spela igen kan du ange samma namn och nummer. Då blir det ett träningsförsök.</p>
  <p>Resultattavlan stängs och deltagaruppgifterna för quizet raderas den 5 januari 2027 kl. 00.00 svensk tid. Inget SMS skickas. <a href="/#/integritet">Integritetsinformation</a> · <a href="mailto:kontakt@vdk.nu">kontakt@vdk.nu</a></p>
  <label class="check"><input name="consent" type="checkbox" required> Jag har läst informationen.</label>
  <button>Starta quizet</button></form></section>`:''}`);
@@ -106,11 +106,20 @@ function membershipInfo(){
  click('standings',leaderboard);
 }
 async function leaderboard(){
- const {standings}=await api('/leaderboard');
+ const {standings,canRemoveProfile}=await api('/leaderboard');
  show(`<p class="eyebrow">Cupquizet</p><h1>Resultattavla</h1><section class="card"><p>Första inskickade försöket räknas. Lika poäng ger delad placering.</p>
  ${standings.map(r=>`<p${r.isYou?' class="notice"':''}><strong>${r.rank}. ${esc(r.name)}${r.isYou?' (du)':''}</strong> · •••• ${esc(r.last_four)} · ${r.score}/20</p>`).join('')}</section>
- <div class="actions"><button id="again">Spela igen</button><a class="button outline" href="/">Gå till VDK:s startsida</a></div>`);
+ <div class="actions"><button id="again">Spela igen</button><a class="button outline" href="/">Gå till VDK:s startsida</a></div>
+ ${canRemoveProfile?'<p><button class="outline" id="remove-profile">Ta bort min quizprofil</button></p>':''}`);
  click('again',start);
+ if(canRemoveProfile)click('remove-profile',async()=>{
+  if(!window.confirm('Ta bort din quizprofil och ditt resultat från resultattavlan?'))return;
+  await api('/remove-profile',{});
+  sessionStorage.removeItem(key);
+  sessionStorage.removeItem(key+'-answers');
+  token='';
+  await intro();
+ });
 }
 (async()=>{
  try{

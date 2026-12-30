@@ -13,6 +13,7 @@ export function initializeCupTest(db){
  db.exec(`
  CREATE TABLE IF NOT EXISTS cup_profiles(id INTEGER PRIMARY KEY,name TEXT NOT NULL,phone TEXT NOT NULL UNIQUE,last_four TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS cup_access(token_hash TEXT PRIMARY KEY,profile_id INTEGER NOT NULL UNIQUE);
+ CREATE TABLE IF NOT EXISTS cup_practice_access(id INTEGER PRIMARY KEY AUTOINCREMENT,token_hash TEXT NOT NULL UNIQUE,profile_id INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS cup_runs(id INTEGER PRIMARY KEY,profile_id INTEGER NOT NULL,day INTEGER NOT NULL,questions TEXT NOT NULL,score INTEGER,completed_at INTEGER,official INTEGER NOT NULL DEFAULT 0);
  CREATE UNIQUE INDEX IF NOT EXISTS cup_first_result ON cup_runs(profile_id) WHERE official=1;
  CREATE UNIQUE INDEX IF NOT EXISTS cup_open_run ON cup_runs(profile_id) WHERE completed_at IS NULL;
@@ -21,7 +22,7 @@ export function initializeCupTest(db){
 export function purgeCupTest(db,now=Date.now()){
  if(now<cupCloses)return;
  db.transaction(()=>{
-  db.exec('DELETE FROM cup_access; DELETE FROM cup_runs; DELETE FROM cup_profiles; DROP TABLE IF EXISTS cup_sessions; DROP TABLE IF EXISTS cup_attempts; DROP TABLE IF EXISTS cup_participants;');
+  db.exec('DELETE FROM cup_practice_access; DELETE FROM cup_access; DELETE FROM cup_runs; DELETE FROM cup_profiles; DROP TABLE IF EXISTS cup_sessions; DROP TABLE IF EXISTS cup_attempts; DROP TABLE IF EXISTS cup_participants;');
  });
 }
 function normalizePhone(value){
@@ -47,14 +48,35 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
   const token=randomBytes(32).toString('base64url');
   db.transaction(()=>{
    const created=db.prepare('INSERT OR IGNORE INTO cup_profiles(name,phone,last_four) VALUES(?,?,?)').run(name,phone,phone.slice(-4));
-   if(!created.changes)fail(409,'Mobilnumret är redan registrerat. Fortsätt i webbläsarfliken där du startade quizet.');
+   if(!created.changes){
+    const registered=db.prepare('SELECT id,name FROM cup_profiles WHERE phone=?').get(phone);
+    const canonical=value=>value.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('sv-SE');
+    if(canonical(registered.name)!==canonical(name))fail(409,'Ange samma förnamn som vid första registreringen.');
+    db.prepare('INSERT INTO cup_practice_access(token_hash,profile_id) VALUES(?,?)').run(hash(token),registered.id);
+    return;
+   }
    db.prepare('INSERT INTO cup_access VALUES(?,?)').run(hash(token),created.lastInsertRowid);
   });
   return json(201,{token});
  }
  const token=req.headers['x-cup-token'];
- const profile=typeof token==='string'&&token.length===43?db.prepare('SELECT profile_id AS id FROM cup_access WHERE token_hash=?').get(hash(token)):null;
+ const tokenHash=typeof token==='string'&&token.length===43?hash(token):null;
+ const profile=tokenHash?db.prepare(`
+   SELECT profile_id AS id,profile_id AS standing_id,0 AS practice FROM cup_access WHERE token_hash=?
+   UNION ALL
+   SELECT -id,profile_id,1 FROM cup_practice_access WHERE token_hash=?
+ `).get(tokenHash,tokenHash):null;
  if(!profile)fail(401,'Registrera ditt mobilnummer för att fortsätta.');
+ if(path==='/api/cup-test/remove-profile'&&method==='POST'){
+  if(profile.practice)fail(403,'Öppna fliken där du registrerade dig första gången för att ta bort quizprofilen.');
+  db.transaction(()=>{
+   db.prepare('DELETE FROM cup_runs WHERE profile_id=? OR profile_id IN (SELECT -id FROM cup_practice_access WHERE profile_id=?)').run(profile.id,profile.id);
+   db.prepare('DELETE FROM cup_practice_access WHERE profile_id=?').run(profile.id);
+   db.prepare('DELETE FROM cup_access WHERE profile_id=?').run(profile.id);
+   db.prepare('DELETE FROM cup_profiles WHERE id=?').run(profile.id);
+  });
+  return json(200,{removed:true});
+ }
  if(path==='/api/cup-test/start'&&method==='POST'){
   const result=db.transaction(()=>{
    db.prepare('DELETE FROM cup_runs WHERE profile_id=? AND completed_at IS NULL AND day<>?').run(profile.id,timing.day);
@@ -66,7 +88,7 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
     const id=Number(db.prepare('INSERT INTO cup_runs(profile_id,day,questions) VALUES(?,?,?)').run(profile.id,timing.day,questions).lastInsertRowid);
     run={id,questions};
    }
-   return {id:run.id,day:timing.day,official:!completed,questions:JSON.parse(run.questions).map(({q,a})=>({q,a}))};
+   return {id:run.id,day:timing.day,official:!profile.practice&&!completed,questions:JSON.parse(run.questions).map(({q,a})=>({q,a}))};
   });
   return json(200,result);
  }
@@ -80,7 +102,7 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
    const questions=JSON.parse(run.questions);
    if(!Array.isArray(body.answers)||body.answers.length!==20||body.answers.some((v,i)=>!Number.isInteger(v)||v<0||v>=questions[i].a.length))fail(400,'Besvara alla 20 frågor.');
    const score=questions.filter((q,i)=>q.x===body.answers[i]).length;
-   const official=!db.prepare('SELECT 1 FROM cup_runs WHERE profile_id=? AND official=1').get(profile.id);
+   const official=!profile.practice&&!db.prepare('SELECT 1 FROM cup_runs WHERE profile_id=? AND official=1').get(profile.id);
    db.prepare("UPDATE cup_runs SET score=?,official=?,completed_at=?,questions='[]' WHERE id=?").run(score,Number(official),now,run.id);
    return {score,official};
   });
@@ -91,8 +113,8 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,now=
    SELECT r.profile_id,p.name,p.last_four,r.score,RANK() OVER(ORDER BY r.score DESC) AS rank
    FROM cup_runs r JOIN cup_profiles p ON p.id=r.profile_id WHERE r.official=1
   ) SELECT name,last_four,score,rank,(profile_id=?) AS isYou FROM ranked
-    WHERE rank<=100 OR profile_id=? ORDER BY rank,name,profile_id`).all(profile.id,profile.id);
-  return json(200,{standings});
+    WHERE rank<=100 OR profile_id=? ORDER BY rank,name,profile_id`).all(profile.standing_id,profile.standing_id);
+  return json(200,{standings,canRemoveProfile:!profile.practice});
  }
  fail(404,'Sidan hittades inte.');
 }
