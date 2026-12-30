@@ -113,12 +113,21 @@ async function leaderboard(){
  click('again',start);
 }
 async function quizAdmin(message=''){
- const {profiles}=await api('/admin/profiles');
+ const {profiles,resultCount}=await api('/admin/profiles');
  show(`<h1>Administrera cupquizet</h1>
  <p role="status">${esc(message)}</p>
+ <section class="card"><h2>Resultattavla</h2>
+ <p>${resultCount===0?'Resultattavlan är tom.':resultCount+' registrerade resultat.'}</p>
+ ${resultCount?'<button class="outline" id="reset-leaderboard">Nollställ resultattavlan</button>':''}
+ <p><a href="/#/admin">Till VDK:s administration</a></p></section>
  <section class="card"><h2>Quizprofiler</h2>
  ${profiles.length?profiles.map(p=>`<p><strong>${esc(p.name)}</strong> · •••• ${esc(p.last_four)} <button class="outline" id="remove-${p.id}">Ta bort ${esc(p.name)}</button></p>`).join(''):'<p>Inga quizprofiler kvar.</p>'}
  </section>`);
+ if(resultCount)click('reset-leaderboard',async()=>{
+  if(!window.confirm('Ta bort alla resultat från cupquizets resultattavla? Quizprofilerna finns kvar.'))return;
+  await api('/admin/reset-leaderboard',{confirm:true});
+  await quizAdmin('Resultattavlan har nollställts.');
+ });
  for(const p of profiles)click('remove-'+p.id,async()=>{
   if(!window.confirm(`Ta bort quizprofilen och resultatet för ${p.name}, nummer som slutar på ${p.last_four}?`))return;
   await api('/admin/remove-profile',{id:p.id,name:p.name,lastFour:p.last_four});
