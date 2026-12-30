@@ -6,7 +6,7 @@ export const cupCloses=Date.parse('2027-01-04T23:00:00Z');
 const hash=value=>createHash('sha256').update(value).digest('hex');
 export function cupDay(now=Date.now()){
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
- const index=cupDates.indexOf(date);
+ const index=date<cupDates[0]?0:cupDates.indexOf(date);
  return {day:index+1,official:index>=0,date,closed:now>=cupCloses};
 }
 export function initializeCupTest(db){

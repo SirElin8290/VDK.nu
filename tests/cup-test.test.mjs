@@ -8,13 +8,16 @@ import bank from '../server/cup-questions.json' with {type:'json'};
 test('60 distinct questions are balanced and the cup follows Stockholm midnight',()=>{
  assert.equal(new Set(bank.flat().map(q=>q.id)).size,60);
  for(const day of bank)assert.deepEqual(['easy','medium','hard'].map(level=>day.filter(q=>q.difficulty===level).length),[10,8,2]);
+ const early=cupDay(Date.parse('2026-12-30T12:00:00Z'));
+ assert.equal(early.day,1);
+ assert.equal(early.official,true);
  assert.equal(cupDay(cupCloses-1).day,3);
  assert.equal(cupDay(cupCloses).closed,true);
 });
 
 test('one registration per number locks one result across days and replays remain private',async t=>{
  const db=cloudStore();t.after(()=>db.close());
- let now=Date.parse('2027-01-02T10:00:00Z');
+ let now=Date.parse('2026-12-30T12:00:00Z');
  const env={PUBLIC_ORIGIN:'https://vdk.nu'};
  const {handler}=createApp({db,env,now:()=>now});
  let token='';
@@ -36,7 +39,7 @@ test('one registration per number locks one result across days and replays remai
  const a={id:first.id,answers:answer(first.id,false)};
  assert.deepEqual((await request('/submit',a)).data,{score:0,official:true,total:20,passed:false});
  assert.equal((await request('/submit',a)).status,200);
- now+=86_400_000;
+ now=Date.parse('2027-01-03T10:00:00Z');
  assert.equal((await request('/register',{...entry,phone:'+46701114821'})).status,409);
  assert.equal(db.prepare('SELECT count(*) AS n FROM cup_profiles').get().n,1);
  const replay=(await request('/start',{})).data;
