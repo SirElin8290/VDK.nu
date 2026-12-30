@@ -65,8 +65,10 @@ export async function cupTestAction({db,path,method,body,req,json,fail,rate,auth
  if(path!=='/api/cup-test'&&!path.startsWith('/api/cup-test/'))return false;
  const timing=cupDay(now);
  if(path==='/api/cup-test'&&method==='GET'){
-  if(env?.CUP_PREOPENING_CLEANUP==='true')clearCupTestProfilesBeforeOpening(db,now);
-  return json(200,{...timing,total:20,pass:18,resultCount:cupResultCount(db)});
+  const preopening=env?.CUP_PREOPENING_CLEANUP==='true'&&now<Date.parse('2027-01-01T23:00:00Z');
+  if(preopening)clearCupTestProfilesBeforeOpening(db,now);
+  const profilesCleared=preopening?db.prepare('SELECT removed FROM cup_preopening_cleanup WHERE id=1').get().removed:undefined;
+  return json(200,{...timing,total:20,pass:18,resultCount:cupResultCount(db),profilesCleared});
  }
  if(!timing.official)fail(410,'Tävlingen är öppen 2–4 januari 2027.');
  if(path==='/api/cup-test/register'&&method==='POST'){
