@@ -1,3 +1,4 @@
+import {canReadVdkHistory,vdkHistory} from './vdk-history.mjs';
 import {initializeCupTest,cupTestAction} from './cup-test.mjs';
 import {privateAdventBank} from '../server/advent.mjs';
 import {initializeCommunity,communityAction} from '../server/community.mjs';
@@ -103,7 +104,13 @@ export function createApp(options={}){
           db.prepare('INSERT INTO profile_photos VALUES (?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET mime=excluded.mime,data=excluded.data,updated_at=excluded.updated_at').run(u.id,body.mime,bytes,new Date().toISOString());return json(200,{ok:true});
         }
         if(path==='/api/profile/photo'&&method==='GET'){const u=auth(req);const photo=db.prepare('SELECT mime,data FROM profile_photos WHERE user_id=?').get(u.id);if(!photo)fail(404,'Ingen profilbild uppladdad.');res.writeHead(200,{'Content-Type':photo.mime,'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'"});return res.end(Buffer.from(photo.data));}
-        if(path==='/api/me'&&method==='GET')return json(200,{user:auth(req)});
+        if(path==='/api/me'&&method==='GET'){const user=auth(req);return json(200,{user:{...user,canReadVdkHistory:canReadVdkHistory(db,user,ownerAdminEmail)}});}
+        if(path==='/api/admin/vdk-history'&&method==='GET'){
+          const user=auth(req,'ADMIN');
+          if(!canReadVdkHistory(db,user,ownerAdminEmail))fail(403,'Tidslinjen och arkivet är privata.');
+          res.setHeader('Cache-Control','private, no-store');
+          return json(200,vdkHistory());
+        }
         if(path==='/api/membership'&&method==='GET'){const u=auth(req);return json(200,{memberships:db.prepare('SELECT season,status,paid,category,amount,organization FROM memberships WHERE user_id=? ORDER BY season DESC').all(u.id),coachApplication:db.prepare('SELECT status FROM coach_applications WHERE user_id=?').get(u.id)||null});}
         if(path==='/api/dashboard'&&method==='GET'){const u=auth(req);return json(200,{counts:{matches:db.prepare('SELECT count(*) AS n FROM match_members WHERE user_id=?').get(u.id).n,coachings:db.prepare("SELECT count(*) AS n FROM coachings WHERE member_id=? AND status='published'").get(u.id).n},notifications:db.prepare('SELECT message,created_at FROM notifications WHERE user_id=? ORDER BY id DESC LIMIT 30').all(u.id)});}
         if(path==='/api/matches'&&method==='GET'){const u=auth(req);return json(200,{matches:db.prepare('SELECT m.*,mm.colleague,(SELECT count(*) FROM penalties p WHERE p.match_id=m.id) AS penalty_count FROM matches m JOIN match_members mm ON mm.match_id=m.id WHERE mm.user_id=? AND m.excluded=0 ORDER BY m.starts_at DESC').all(u.id)});}

@@ -1,3 +1,4 @@
+import {canReadVdkHistory,vdkHistory} from '../server/vdk-history.mjs';
 import {initializeCupTest,cupTestAction} from '../server/cup-test.mjs';
 import {privateAdventBank} from '../server/advent.mjs';
 import {initializeCommunity,communityAction} from '../server/community.mjs';
@@ -126,7 +127,13 @@ export function createApp(options={}){
  }
  fail(404,'Funktionen finns inte.');
 }
-        if(path==='/api/me'&&method==='GET')return json(200,{user:auth(req)});
+        if(path==='/api/me'&&method==='GET'){const user=auth(req);return json(200,{user:{...user,canReadVdkHistory:canReadVdkHistory(db,user,ownerAdminEmail)}});}
+        if(path==='/api/admin/vdk-history'&&method==='GET'){
+          const user=auth(req,'ADMIN');
+          if(!canReadVdkHistory(db,user,ownerAdminEmail))fail(403,'Tidslinjen och arkivet är privata.');
+          res.setHeader('Cache-Control','private, no-store');
+          return json(200,vdkHistory());
+        }
         if(path==='/api/members'&&method==='GET'){const u=requireMembership(req);return json(200,{members:messageDirectory(db,u.id,season,true)});}
         if(path==='/api/membership'&&method==='GET'){const u=auth(req);return json(200,{memberships:db.prepare('SELECT season,status,paid,category,amount,organization FROM memberships WHERE user_id=? ORDER BY season DESC').all(u.id),coachApplication:db.prepare('SELECT status FROM coach_applications WHERE user_id=?').get(u.id)||null});}
         if(path==='/api/dashboard'&&method==='GET'){const u=auth(req);return json(200,dashboard(db,u,season,swishNumber));}
